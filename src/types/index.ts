@@ -1,5 +1,6 @@
 export type RouteId =
   | 'dashboard'
+  | 'growth'
   | 'tasks'
   | 'goals'
   | 'education'
@@ -428,6 +429,50 @@ export interface DecisionEntry {
   reviewDate?: string;
   actualOutcome?: string;
   status: 'active' | 'reviewed';
+}
+
+/* ==================== GROWTH PLANNER (NOTION) ==================== */
+export interface HabitTrackerItem {
+  id: string;
+  name: string;
+  weekKey: string; // e.g. 2027-W01
+  target: number; // days per week (1..7)
+  days: {
+    Mon: boolean;
+    Tue: boolean;
+    Wed: boolean;
+    Thu: boolean;
+    Fri: boolean;
+    Sat: boolean;
+    Sun: boolean;
+  };
+  order?: number;
+}
+
+export interface ActionChecklistItem {
+  text: string;
+  done: boolean;
+}
+
+export interface DailyActionPlan {
+  date: string; // YYYY-MM-DD (primary key)
+  mood?: 1 | 2 | 3 | 4 | 5;
+  successList: ActionChecklistItem[];
+  notToDoList: ActionChecklistItem[];
+  gratitude: string[];
+  makeTodayGreat: string[];
+  affirmations: string[];
+  lifePurpose: string;
+  updatedAt: string;
+}
+
+export interface ProblemNote {
+  id: string;
+  date: string;
+  problem: string;
+  whyHappened: string;
+  solution: string;
+  resolved: boolean;
 }
 
 /* ==================== PROFILE & SETTINGS ==================== */

@@ -5,6 +5,7 @@ import type {
   BookResource,
   ChannelSnapshot,
   ClientLead,
+  DailyActionPlan,
   DecisionEntry,
   DevProject,
   DreamAchievement,
@@ -14,10 +15,12 @@ import type {
   FinancialGoal,
   FitnessGoal,
   Goal,
+  HabitTrackerItem,
   LifeOSBackupPayload,
   MonthlyBudget,
   NetWorthItem,
   NutritionSleepLog,
+  ProblemNote,
   QuotationPayment,
   ReviewEntry,
   RoadmapStep,
@@ -35,7 +38,7 @@ import type {
   YouTubeVideo
 } from '../types';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export class NikhilLifeOSDB extends Dexie {
   settings!: Table<UserProfile, string>;
@@ -85,9 +88,14 @@ export class NikhilLifeOSDB extends Dexie {
   reviews!: Table<ReviewEntry, string>;
   decisions!: Table<DecisionEntry, string>;
 
+  // Growth Planner (Notion)
+  habits!: Table<HabitTrackerItem, string>;
+  actionPlans!: Table<DailyActionPlan, string>;
+  problems!: Table<ProblemNote, string>;
+
   constructor() {
     super('NikhilLifeOSDB');
-    this.version(SCHEMA_VERSION).stores({
+    const stores = {
       settings: 'key',
       tasks: 'id, category, priority, status, dueDate, goalId, projectId, isBigThree, isMIT',
       goals: 'id, category, horizon, status, targetDate',
@@ -126,8 +134,47 @@ export class NikhilLifeOSDB extends Dexie {
       dreams: 'id, kind, achieved',
 
       reviews: 'id, period, periodKey',
-      decisions: 'id, date, status'
+      decisions: 'id, date, status',
+
+      habits: 'id, weekKey, order',
+      actionPlans: 'date',
+      problems: 'id, date, resolved'
+    };
+    this.version(1).stores({
+      settings: stores.settings,
+      tasks: stores.tasks,
+      goals: stores.goals,
+      semesters: stores.semesters,
+      subjects: stores.subjects,
+      syllabusTopics: stores.syllabusTopics,
+      studySessions: stores.studySessions,
+      academicNotes: stores.academicNotes,
+      exams: stores.exams,
+      skills: stores.skills,
+      roadmapSteps: stores.roadmapSteps,
+      projects: stores.projects,
+      clients: stores.clients,
+      quotations: stores.quotations,
+      transactions: stores.transactions,
+      budgets: stores.budgets,
+      financialGoals: stores.financialGoals,
+      netWorthItems: stores.netWorthItems,
+      exercises: stores.exercises,
+      workouts: stores.workouts,
+      selfDefenceLogs: stores.selfDefenceLogs,
+      bodyMetrics: stores.bodyMetrics,
+      nutritionSleep: stores.nutritionSleep,
+      fitnessGoals: stores.fitnessGoals,
+      videos: stores.videos,
+      channelSnapshots: stores.channelSnapshots,
+      travelPlaces: stores.travelPlaces,
+      travelExpenses: stores.travelExpenses,
+      books: stores.books,
+      dreams: stores.dreams,
+      reviews: stores.reviews,
+      decisions: stores.decisions
     });
+    this.version(SCHEMA_VERSION).stores(stores);
   }
 }
 
@@ -186,7 +233,10 @@ export const ALL_BACKUP_TABLES = [
   'books',
   'dreams',
   'reviews',
-  'decisions'
+  'decisions',
+  'habits',
+  'actionPlans',
+  'problems'
 ] as const;
 
 export async function exportFullBackup(): Promise<LifeOSBackupPayload> {

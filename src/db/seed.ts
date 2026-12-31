@@ -1,4 +1,5 @@
 import { db, DEFAULT_PROFILE, ALL_BACKUP_TABLES } from './database';
+import { syncNotionGrowthPlanner } from './notionSync';
 import { currentMonthISO, currentWeekKey, offsetDateISO, todayISO } from '../utils/format';
 
 export async function ensureSeeded(): Promise<void> {
@@ -399,4 +400,7 @@ export async function seedInitialData(forceReset = false): Promise<void> {
       }
     ]);
   });
+
+  // Also load Nikhil's real Notion GROWTH PLANNER (1) schedule, habits, exams & goals
+  await syncNotionGrowthPlanner().catch(() => {});
 }

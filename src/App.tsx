@@ -9,6 +9,7 @@ import { AppShell } from './components/layout/AppShell';
 import { PinLockScreen } from './components/ui/PinLockScreen';
 import { QuickAddDrawer, type QuickAddType } from './components/ui/QuickAddDrawer';
 import { DashboardPage } from './modules/dashboard/DashboardPage';
+import { GrowthPlannerPage } from './modules/growth/GrowthPlannerPage';
 import { TasksPage } from './modules/tasks/TasksPage';
 import { GoalsPage } from './modules/goals/GoalsPage';
 import { EducationPage } from './modules/education/EducationPage';
@@ -118,6 +119,8 @@ function LifeOSApp() {
             onInstall={handleInstall}
           />
         );
+      case 'growth':
+        return <GrowthPlannerPage />;
       case 'tasks':
         return <TasksPage />;
       case 'goals':

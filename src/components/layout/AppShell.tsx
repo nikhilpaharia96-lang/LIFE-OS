@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   LayoutDashboard,
+  Rocket,
   CheckSquare,
   Target,
   FlaskConical,
@@ -34,6 +35,7 @@ export const NAV_ITEMS: {
   group: 'Core' | 'Growth' | 'System';
 }[] = [
   { id: 'dashboard', label: 'Command Centre', shortLabel: 'Home', icon: LayoutDashboard, group: 'Core' },
+  { id: 'growth', label: 'Growth Planner', shortLabel: 'Planner', icon: Rocket, group: 'Core' },
   { id: 'tasks', label: 'Tasks', shortLabel: 'Tasks', icon: CheckSquare, group: 'Core' },
   { id: 'goals', label: 'Goals', shortLabel: 'Goals', icon: Target, group: 'Core' },
   { id: 'education', label: 'Education (Chem)', shortLabel: 'Study', icon: FlaskConical, group: 'Growth' },
