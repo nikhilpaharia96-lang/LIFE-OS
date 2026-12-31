@@ -26,11 +26,16 @@ import {
   Wallet,
   Download,
   FlaskConical,
-  AlertTriangle
+  AlertTriangle,
+  Flame,
+  ShieldCheck,
+  Rocket
 } from 'lucide-react';
-import { db } from '../../db/database';
+import { db, exportFullBackup } from '../../db/database';
 import {
   currentMonthISO,
+  currentWeekKey,
+  downloadFile,
   formatDate,
   formatDuration,
   formatINR,
@@ -40,7 +45,8 @@ import {
   todayISO
 } from '../../utils/format';
 import { Badge, Card, ProgressRing } from '../../components/ui';
-import type { RouteId, Task } from '../../types';
+import { useToast } from '../../components/ui/Toast';
+import type { HabitTrackerItem, RouteId, Task } from '../../types';
 import type { QuickAddType } from '../../components/ui/QuickAddDrawer';
 
 interface DashboardProps {
@@ -50,14 +56,32 @@ interface DashboardProps {
   onInstall: () => void;
 }
 
+const WEEKDAY_KEYS: (keyof HabitTrackerItem['days'])[] = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function computeStreak(dates: string[]): number {
+  const unique = new Set(dates);
+  let streak = 0;
+  let offset = unique.has(todayISO()) ? 0 : -1;
+  while (unique.has(offsetDateISO(offset))) {
+    streak++;
+    offset--;
+  }
+  return streak;
+}
+
 export function DashboardPage({ onNavigate, onQuickAdd, canInstall, onInstall }: DashboardProps) {
+  const { showToast } = useToast();
   const today = todayISO();
   const month = currentMonthISO();
+  const weekKey = currentWeekKey();
+  const todayDayKey = WEEKDAY_KEYS[new Date().getDay()];
 
   const profile = useLiveQuery(() => db.settings.get('profile'), []);
   const tasks = useLiveQuery(() => db.tasks.toArray(), []) ?? [];
   const goals = useLiveQuery(() => db.goals.where('status').equals('active').toArray(), []) ?? [];
   const studySessions = useLiveQuery(() => db.studySessions.toArray(), []) ?? [];
+  const workouts = useLiveQuery(() => db.workouts.toArray(), []) ?? [];
+  const habits = useLiveQuery(() => db.habits.where('weekKey').equals(weekKey).toArray(), [weekKey]) ?? [];
   const exams = useLiveQuery(() => db.exams.where('status').equals('upcoming').toArray(), []) ?? [];
   const transactions = useLiveQuery(() => db.transactions.toArray(), []) ?? [];
   const netWorthItems = useLiveQuery(() => db.netWorthItems.toArray(), []) ?? [];
@@ -77,13 +101,37 @@ export function DashboardPage({ onNavigate, onQuickAdd, canInstall, onInstall }:
     return Math.round((done / scope.length) * 100);
   }, [todayTasks, bigThree]);
 
+  const studyStreak = useMemo(() => computeStreak(studySessions.map((s) => s.date)), [studySessions]);
+  const workoutStreak = useMemo(() => computeStreak(workouts.map((w) => w.date)), [workouts]);
+
+  const habitStats = useMemo(() => {
+    if (!habits.length) return { doneToday: 0, total: 0, pct: 0 };
+    const doneToday = habits.filter((h) => h.days[todayDayKey]).length;
+    return { doneToday, total: habits.length, pct: Math.round((doneToday / habits.length) * 100) };
+  }, [habits, todayDayKey]);
+
+  const nextExam = useMemo(() => {
+    const future = exams.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+    if (!future.length) return null;
+    const ex = future[0];
+    const diffMs = new Date(ex.date + 'T00:00:00').getTime() - new Date(today + 'T00:00:00').getTime();
+    const daysLeft = Math.max(0, Math.round(diffMs / 86400000));
+    return { ...ex, daysLeft };
+  }, [exams, today]);
+
+  const needsBackup = useMemo(() => {
+    if (!profile) return false;
+    if (!profile.lastBackupAt) return true;
+    const ageDays = (Date.now() - new Date(profile.lastBackupAt).getTime()) / 86400000;
+    return ageDays > 14;
+  }, [profile]);
+
   const weakTopicsCount = useMemo(() => topics.filter((t) => t.status === 'red').length, [topics]);
   const studyTodayMins = useMemo(
     () => studySessions.filter((s) => s.date === today).reduce((sum, s) => sum + s.durationMinutes, 0),
     [studySessions, today]
   );
 
-  // Weekly productivity (last 7 days real data)
   const weeklyChart = useMemo(() => {
     const days: { label: string; studyHrs: number; tasksDone: number }[] = [];
     for (let i = 6; i >= 0; i--) {
@@ -101,7 +149,6 @@ export function DashboardPage({ onNavigate, onQuickAdd, canInstall, onInstall }:
     return days;
   }, [studySessions, tasks]);
 
-  // Financial summary (current month + net worth)
   const financeStats = useMemo(() => {
     const monthTx = transactions.filter((t) => t.date.startsWith(month));
     const income = monthTx.filter((t) => t.type === 'income').reduce((s, t) => s + t.amount, 0);
@@ -115,7 +162,6 @@ export function DashboardPage({ onNavigate, onQuickAdd, canInstall, onInstall }:
     return { income, expense, savings, netWorth: assets - liabilities, pendingInvoices };
   }, [transactions, netWorthItems, quotations, month]);
 
-  // Upcoming events merged (exams, scheduled videos, upcoming tasks)
   const upcomingEvents = useMemo(() => {
     const list: { id: string; title: string; date: string; kind: string; route: RouteId; tone: 'blue' | 'purple' | 'yellow' | 'red' }[] = [];
     exams.forEach((e) =>
@@ -139,6 +185,12 @@ export function DashboardPage({ onNavigate, onQuickAdd, canInstall, onInstall }:
       completedAt: done ? undefined : now,
       updatedAt: now
     });
+  };
+
+  const quickBackupNow = async () => {
+    const payload = await exportFullBackup();
+    downloadFile(`nikhil-life-os-backup-${today}.json`, JSON.stringify(payload, null, 2));
+    showToast('Backup JSON downloaded! Save it to Google Drive.');
   };
 
   const quickActions: { type: QuickAddType; label: string; icon: React.ComponentType<{ className?: string }>; tone: string }[] = [
@@ -179,12 +231,17 @@ export function DashboardPage({ onNavigate, onQuickAdd, canInstall, onInstall }:
               <span className="px-2.5 py-1 rounded-xl bg-white/10 text-[11px] font-semibold">
                 Study Today: <strong className="tabular-nums">{formatDuration(studyTodayMins)}</strong>
               </span>
+              {studyStreak > 0 && (
+                <span className="px-2.5 py-1 rounded-xl bg-emerald-500/25 border border-emerald-300/25 text-[11px] font-semibold inline-flex items-center gap-1">
+                  <Flame className="w-3 h-3 text-amber-300" /> {studyStreak}d Study
+                </span>
+              )}
               {weakTopicsCount > 0 && (
                 <button
                   onClick={() => onNavigate('education')}
                   className="px-2.5 py-1 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-300/25 text-[11px] font-semibold text-rose-100 inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <AlertTriangle className="w-3 h-3" /> {weakTopicsCount} Weak Topics
+                  <AlertTriangle className="w-3 h-3" /> {weakTopicsCount} Weak
                 </button>
               )}
               {overdueCount > 0 && (
@@ -207,10 +264,10 @@ export function DashboardPage({ onNavigate, onQuickAdd, canInstall, onInstall }:
                   {todayTasks.filter((t) => t.status === 'completed').length}/{todayTasks.length} tasks
                 </p>
                 <button
-                  onClick={() => onNavigate('tasks')}
+                  onClick={() => onNavigate('growth')}
                   className="text-[#7BC4FF] font-semibold mt-1 inline-flex items-center gap-0.5 hover:underline cursor-pointer"
                 >
-                  View all <ArrowRight className="w-3 h-3" />
+                  Planner <ArrowRight className="w-3 h-3" />
                 </button>
               </div>
             </div>
@@ -218,7 +275,55 @@ export function DashboardPage({ onNavigate, onQuickAdd, canInstall, onInstall }:
         </div>
       </div>
 
-      {/* Android Install Banner (when prompt available) */}
+      {/* Live Pulse Strip: Exam Countdown, Habits Today & Streaks */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <Card onClick={() => onNavigate('growth')} className="p-3.5 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wide">Today&apos;s Habits</p>
+            <p className="text-lg font-bold tabular-nums mt-0.5">{habitStats.doneToday}/{habitStats.total} done</p>
+            <div className="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 mt-1.5 w-32 overflow-hidden">
+              <div className="h-full rounded-full bg-[#1266F1] transition-all" style={{ width: `${habitStats.pct}%` }} />
+            </div>
+          </div>
+          <div className="w-10 h-10 rounded-2xl bg-[#1266F1]/10 text-[#1266F1] flex items-center justify-center shrink-0">
+            <Rocket className="w-5 h-5" />
+          </div>
+        </Card>
+
+        <Card onClick={() => onNavigate('education')} className="p-3.5 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wide">Next Exam Countdown</p>
+            {nextExam ? (
+              <>
+                <p className="text-lg font-bold tabular-nums mt-0.5 text-rose-600 dark:text-rose-400">
+                  {nextExam.daysLeft} days left
+                </p>
+                <p className="text-[11px] text-[var(--text-muted)] truncate">{nextExam.title}</p>
+              </>
+            ) : (
+              <p className="text-sm font-semibold text-[var(--text-muted)] mt-1">No upcoming exams</p>
+            )}
+          </div>
+          <div className="w-10 h-10 rounded-2xl bg-rose-500/12 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+            <CalendarClock className="w-5 h-5" />
+          </div>
+        </Card>
+
+        <Card onClick={() => onNavigate('fitness')} className="p-3.5 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wide">Consistency Streaks</p>
+            <p className="text-lg font-bold tabular-nums mt-0.5">
+              {studyStreak}d study • {workoutStreak}d gym
+            </p>
+            <p className="text-[11px] text-[var(--text-muted)]">Don&apos;t break the chain</p>
+          </div>
+          <div className="w-10 h-10 rounded-2xl bg-amber-500/12 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <Flame className="w-5 h-5" />
+          </div>
+        </Card>
+      </div>
+
+      {/* Android Install Banner */}
       {canInstall && (
         <div className="life-card p-3.5 flex items-center justify-between gap-3 bg-[#1266F1]/8 border-[#1266F1]/25">
           <div className="flex items-center gap-3 min-w-0">
@@ -230,11 +335,23 @@ export function DashboardPage({ onNavigate, onQuickAdd, canInstall, onInstall }:
               <p className="text-xs text-[var(--text-muted)] truncate">One-tap home screen access &amp; offline mode</p>
             </div>
           </div>
-          <button
-            onClick={onInstall}
-            className="shrink-0 px-3.5 py-2 rounded-xl bg-[#1266F1] text-white text-xs font-semibold cursor-pointer"
-          >
+          <button onClick={onInstall} className="shrink-0 px-3.5 py-2 rounded-xl bg-[#1266F1] text-white text-xs font-semibold cursor-pointer">
             Install
+          </button>
+        </div>
+      )}
+
+      {/* Backup Reminder Banner */}
+      {needsBackup && (
+        <div className="life-card p-3 flex items-center justify-between gap-3 bg-amber-500/8 border-amber-500/25">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
+            <p className="text-xs text-[var(--text)] truncate">
+              {profile?.lastBackupAt ? 'Over 14 days since your last backup.' : 'Save a JSON backup copy to Google Drive.'}
+            </p>
+          </div>
+          <button onClick={quickBackupNow} className="shrink-0 text-xs font-bold text-[#1266F1] dark:text-[#38A1FF] hover:underline cursor-pointer">
+            Export JSON
           </button>
         </div>
       )}

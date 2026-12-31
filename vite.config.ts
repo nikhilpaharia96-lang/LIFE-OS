@@ -24,24 +24,15 @@ export default defineConfig({
         start_url: './',
         categories: ['productivity', 'lifestyle', 'finance', 'education'],
         icons: [
-          {
-            src: 'icons/icon-192.png',
-            sizes: '192x192',
-            type: 'image/png',
-            purpose: 'any'
-          },
-          {
-            src: 'icons/icon-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any'
-          },
-          {
-            src: 'icons/icon-maskable-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'maskable'
-          }
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        ],
+        shortcuts: [
+          { name: 'Growth Planner', short_name: 'Planner', url: './#growth', icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Tasks', short_name: 'Tasks', url: './#tasks', icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Finance (INR)', short_name: 'Finance', url: './#finance', icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'openGym Fitness', short_name: 'Gym', url: './#fitness', icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] }
         ]
       },
       workbox: {
@@ -71,9 +62,7 @@ export default defineConfig({
           }
         ]
       },
-      devOptions: {
-        enabled: false
-      }
+      devOptions: { enabled: false }
     })
   ],
   build: {
@@ -81,7 +70,6 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          react: ['react', 'react-dom'],
           dexie: ['dexie', 'dexie-react-hooks'],
           charts: ['recharts'],
           icons: ['lucide-react']

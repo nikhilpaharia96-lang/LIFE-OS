@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from '../../db/database';
 import {
   LayoutDashboard,
   Rocket,
@@ -95,25 +97,39 @@ export function AppShell({
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  const liveTasks = useLiveQuery(async () => (cmdOpen ? db.tasks.toArray() : []), [cmdOpen]) ?? [];
+  const liveGoals = useLiveQuery(async () => (cmdOpen ? db.goals.toArray() : []), [cmdOpen]) ?? [];
+  const liveTopics = useLiveQuery(async () => (cmdOpen ? db.syllabusTopics.toArray() : []), [cmdOpen]) ?? [];
+  const liveProjects = useLiveQuery(async () => (cmdOpen ? db.projects.toArray() : []), [cmdOpen]) ?? [];
+  const liveClients = useLiveQuery(async () => (cmdOpen ? db.clients.toArray() : []), [cmdOpen]) ?? [];
+
   const cmdMatches = useMemo(() => {
     const q = cmdQuery.trim().toLowerCase();
     const pages = NAV_ITEMS.map((item) => ({
       id: `nav_${item.id}`,
       label: `Go to ${item.label}`,
+      sub: 'Page',
       icon: item.icon,
       run: () => onNavigate(item.id)
     }));
-    const quick: { id: string; label: string; icon: React.ComponentType<{ className?: string }>; run: () => void }[] = [
-      { id: 'qa_task', label: 'Quick Add: New Task', icon: Plus, run: () => onQuickAdd('task') },
-      { id: 'qa_exp', label: 'Quick Add: Expense (INR)', icon: Plus, run: () => onQuickAdd('expense') },
-      { id: 'qa_inc', label: 'Quick Add: Income (INR)', icon: Plus, run: () => onQuickAdd('income') },
-      { id: 'qa_study', label: 'Quick Add: Study Session', icon: Plus, run: () => onQuickAdd('study') },
-      { id: 'qa_workout', label: 'Quick Add: Workout', icon: Plus, run: () => onQuickAdd('workout') },
-      { id: 'qa_log', label: 'Quick Add: Daily Log', icon: Plus, run: () => onQuickAdd('log') }
+    const quick: { id: string; label: string; sub: string; icon: React.ComponentType<{ className?: string }>; run: () => void }[] = [
+      { id: 'qa_task', label: 'Quick Add: New Task', sub: 'Action', icon: Plus, run: () => onQuickAdd('task') },
+      { id: 'qa_exp', label: 'Quick Add: Expense (INR)', sub: 'Action', icon: Plus, run: () => onQuickAdd('expense') },
+      { id: 'qa_inc', label: 'Quick Add: Income (INR)', sub: 'Action', icon: Plus, run: () => onQuickAdd('income') },
+      { id: 'qa_study', label: 'Quick Add: Study Session', sub: 'Action', icon: Plus, run: () => onQuickAdd('study') },
+      { id: 'qa_workout', label: 'Quick Add: Workout', sub: 'Action', icon: Plus, run: () => onQuickAdd('workout') },
+      { id: 'qa_log', label: 'Quick Add: Daily Log', sub: 'Action', icon: Plus, run: () => onQuickAdd('log') }
     ];
-    const all = [...quick, ...pages];
-    return q ? all.filter((x) => x.label.toLowerCase().includes(q)) : all;
-  }, [cmdQuery, onNavigate, onQuickAdd]);
+    if (!q) return [...quick, ...pages];
+    const records: { id: string; label: string; sub: string; icon: React.ComponentType<{ className?: string }>; run: () => void }[] = [
+      ...liveTasks.filter((t) => t.title.toLowerCase().includes(q)).slice(0, 5).map((t) => ({ id: `rec_t_${t.id}`, label: t.title, sub: `Task • ${t.category}`, icon: CheckSquare, run: () => onNavigate('tasks') })),
+      ...liveGoals.filter((g) => g.title.toLowerCase().includes(q)).slice(0, 4).map((g) => ({ id: `rec_g_${g.id}`, label: g.title, sub: `Goal • ${g.progress}%`, icon: Target, run: () => onNavigate('goals') })),
+      ...liveTopics.filter((tp) => tp.title.toLowerCase().includes(q)).slice(0, 4).map((tp) => ({ id: `rec_tp_${tp.id}`, label: tp.title, sub: `Chemistry • ${tp.status.toUpperCase()}`, icon: FlaskConical, run: () => onNavigate('education') })),
+      ...liveProjects.filter((p) => p.name.toLowerCase().includes(q)).slice(0, 3).map((p) => ({ id: `rec_p_${p.id}`, label: p.name, sub: `Project • ${p.status}`, icon: Code2, run: () => onNavigate('skills') })),
+      ...liveClients.filter((c) => `${c.name} ${c.company || ''}`.toLowerCase().includes(q)).slice(0, 3).map((c) => ({ id: `rec_c_${c.id}`, label: c.company || c.name, sub: `CRM • ${c.stage}`, icon: Code2, run: () => onNavigate('skills') }))
+    ];
+    return [...records, ...quick.filter((x) => x.label.toLowerCase().includes(q)), ...pages.filter((x) => x.label.toLowerCase().includes(q))];
+  }, [cmdQuery, onNavigate, onQuickAdd, liveTasks, liveGoals, liveTopics, liveProjects, liveClients]);
 
   const currentNav = NAV_ITEMS.find((i) => i.id === route) ?? NAV_ITEMS[0];
   const isDark =
@@ -419,10 +435,13 @@ export function AppShell({
                         setCmdOpen(false);
                         setCmdQuery('');
                       }}
-                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-[var(--surface-muted)] text-left transition-colors cursor-pointer"
+                      className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-[var(--surface-muted)] text-left transition-colors cursor-pointer"
                     >
-                      <Icon className="w-4 h-4 text-[#1266F1] dark:text-[#38A1FF]" />
-                      <span className="font-medium text-[var(--text)]">{m.label}</span>
+                      <span className="flex items-center gap-3 min-w-0">
+                        <Icon className="w-4 h-4 text-[#1266F1] dark:text-[#38A1FF] shrink-0" />
+                        <span className="font-medium text-[var(--text)] truncate">{m.label}</span>
+                      </span>
+                      <span className="text-[10px] text-[var(--text-muted)] shrink-0">{m.sub}</span>
                     </button>
                   );
                 })

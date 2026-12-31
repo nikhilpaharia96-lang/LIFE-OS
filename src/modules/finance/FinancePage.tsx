@@ -22,11 +22,13 @@ import {
   Edit3,
   Briefcase,
   Target,
-  Scale
+  Scale,
+  Download
 } from 'lucide-react';
 import { db } from '../../db/database';
 import {
   currentMonthISO,
+  downloadFile,
   formatDate,
   formatINR,
   monthLabel,
@@ -156,6 +158,18 @@ export function FinancePage() {
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
             />
+            <Button size="sm" variant="outline" onClick={() => {
+              const rows = [
+                ['Date', 'Type', 'Category', 'Title', 'Amount (INR)', 'Account', 'Business', 'Notes'],
+                ...[...transactions].sort((a, b) => b.date.localeCompare(a.date)).map((t) => [
+                  t.date, t.type, t.category, t.title, String(t.amount), t.account, t.isBusiness ? 'Yes' : 'No', t.notes || ''
+                ])
+              ].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+              downloadFile(`nikhil-finance-${todayISO()}.csv`, rows, 'text/csv;charset=utf-8');
+              showToast('Exported transactions CSV!');
+            }}>
+              <Download className="w-3.5 h-3.5" /> CSV
+            </Button>
             <Button size="sm" onClick={() => { setTxForm({ type: 'expense', date: todayISO(), account: 'UPI', category: 'Food & Mess' }); setTxModal(true); }}>
               <Plus className="w-4 h-4" /> Transaction
             </Button>
