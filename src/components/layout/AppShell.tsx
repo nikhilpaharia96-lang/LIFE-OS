@@ -50,7 +50,9 @@ export const NAV_ITEMS: {
   { id: 'settings', label: 'Settings & Backup', shortLabel: 'Settings', icon: Settings, group: 'System' }
 ];
 
-const MOBILE_PRIMARY: RouteId[] = ['dashboard', 'tasks', 'education', 'finance'];
+const MOBILE_LEFT: RouteId[] = ['dashboard', 'growth'];
+const MOBILE_RIGHT: RouteId[] = ['tasks'];
+const MOBILE_PRIMARY: RouteId[] = [...MOBILE_LEFT, ...MOBILE_RIGHT];
 
 interface AppShellProps {
   route: RouteId;
@@ -275,13 +277,6 @@ export function AppShell({
                   <Lock className="w-4 h-4" />
                 </button>
               )}
-              <button
-                onClick={() => onQuickAdd()}
-                className="ml-1 p-2 rounded-xl bg-[#1266F1] text-white shadow-sm shadow-[#1266F1]/30 active:scale-95"
-                aria-label="Quick Add"
-              >
-                <Plus className="w-4 h-4" />
-              </button>
             </div>
           </div>
         </header>
@@ -301,53 +296,90 @@ export function AppShell({
           </button>
         </div>
 
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 lg:pb-12">
-          <div className="animate-fade-in">{children}</div>
+        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-32 lg:pb-12">
+          <div key={route} className="animate-page-in">{children}</div>
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 glass bg-[var(--surface)]/92 border-t border-[var(--border)] pb-safe">
-        <div className="grid grid-cols-5 h-16 max-w-lg mx-auto px-1">
-          {MOBILE_PRIMARY.map((id) => {
-            const item = NAV_ITEMS.find((n) => n.id === id)!;
-            const Icon = item.icon;
-            const active = route === id;
-            return (
+      {/* Mobile Floating Pill Bottom Navigation with Center Quick-Add */}
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 px-3 pb-safe pointer-events-none">
+        <div className="pointer-events-auto max-w-md mx-auto mb-2.5 rounded-[26px] glass bg-[var(--surface)]/88 border border-[var(--border-strong)] shadow-[0_12px_36px_-10px_rgba(11,31,77,0.28)] dark:shadow-[0_14px_40px_-8px_rgba(0,0,0,0.75)]">
+          <div className="grid grid-cols-5 h-[62px] items-center px-1">
+            {MOBILE_LEFT.map((id) => {
+              const item = NAV_ITEMS.find((n) => n.id === id)!;
+              const Icon = item.icon;
+              const active = route === id;
+              return (
+                <button
+                  key={id}
+                  onClick={() => {
+                    setMoreOpen(false);
+                    onNavigate(id);
+                  }}
+                  className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1 transition-all active:scale-95 ${
+                    active ? 'text-[#1266F1] dark:text-[#60B4FF]' : 'text-[var(--text-muted)]'
+                  }`}
+                >
+                  <span className={`px-3 py-1 rounded-full transition-all ${active ? 'bg-[#1266F1]/14 dark:bg-[#38A1FF]/20' : ''}`}>
+                    <Icon className="w-[18px] h-[18px]" />
+                  </span>
+                  <span className="text-[10px] font-bold leading-none">{item.shortLabel}</span>
+                </button>
+              );
+            })}
+
+            {/* Center Elevated Quick Add Trigger */}
+            <div className="flex items-center justify-center">
               <button
-                key={id}
-                onClick={() => {
-                  setMoreOpen(false);
-                  onNavigate(id);
-                }}
-                className={`flex flex-col items-center justify-center gap-1 rounded-2xl transition-colors ${
-                  active ? 'text-[#1266F1] dark:text-[#38A1FF]' : 'text-[var(--text-muted)]'
-                }`}
+                onClick={() => onQuickAdd()}
+                aria-label="Quick Add"
+                className="w-12 h-12 -mt-4 rounded-2xl bg-gradient-to-br from-[#1266F1] to-[#38A1FF] text-white flex items-center justify-center shadow-lg shadow-[#1266F1]/40 ring-4 ring-[var(--bg)] active:scale-90 transition-transform"
               >
-                <span className={`px-3 py-1 rounded-full transition-all ${active ? 'bg-[#1266F1]/12 dark:bg-[#38A1FF]/18' : ''}`}>
-                  <Icon className="w-5 h-5" />
-                </span>
-                <span className="text-[10px] font-semibold leading-none">{item.shortLabel}</span>
+                <Plus className="w-6 h-6" />
               </button>
-            );
-          })}
-          <button
-            onClick={() => setMoreOpen(true)}
-            className={`flex flex-col items-center justify-center gap-1 rounded-2xl transition-colors ${
-              !MOBILE_PRIMARY.includes(route) || moreOpen
-                ? 'text-[#1266F1] dark:text-[#38A1FF]'
-                : 'text-[var(--text-muted)]'
-            }`}
-          >
-            <span
-              className={`px-3 py-1 rounded-full transition-all ${
-                !MOBILE_PRIMARY.includes(route) ? 'bg-[#1266F1]/12 dark:bg-[#38A1FF]/18' : ''
+            </div>
+
+            {MOBILE_RIGHT.map((id) => {
+              const item = NAV_ITEMS.find((n) => n.id === id)!;
+              const Icon = item.icon;
+              const active = route === id;
+              return (
+                <button
+                  key={id}
+                  onClick={() => {
+                    setMoreOpen(false);
+                    onNavigate(id);
+                  }}
+                  className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1 transition-all active:scale-95 ${
+                    active ? 'text-[#1266F1] dark:text-[#60B4FF]' : 'text-[var(--text-muted)]'
+                  }`}
+                >
+                  <span className={`px-3 py-1 rounded-full transition-all ${active ? 'bg-[#1266F1]/14 dark:bg-[#38A1FF]/20' : ''}`}>
+                    <Icon className="w-[18px] h-[18px]" />
+                  </span>
+                  <span className="text-[10px] font-bold leading-none">{item.shortLabel}</span>
+                </button>
+              );
+            })}
+
+            <button
+              onClick={() => setMoreOpen(true)}
+              className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1 transition-all active:scale-95 ${
+                !MOBILE_PRIMARY.includes(route) || moreOpen
+                  ? 'text-[#1266F1] dark:text-[#60B4FF]'
+                  : 'text-[var(--text-muted)]'
               }`}
             >
-              <Menu className="w-5 h-5" />
-            </span>
-            <span className="text-[10px] font-semibold leading-none">More</span>
-          </button>
+              <span
+                className={`px-3 py-1 rounded-full transition-all ${
+                  !MOBILE_PRIMARY.includes(route) ? 'bg-[#1266F1]/14 dark:bg-[#38A1FF]/20' : ''
+                }`}
+              >
+                <Menu className="w-[18px] h-[18px]" />
+              </span>
+              <span className="text-[10px] font-bold leading-none">More</span>
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -355,7 +387,10 @@ export function AppShell({
       {moreOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex items-end">
           <div className="absolute inset-0 bg-[#060B18]/60 glass animate-fade-in" onClick={() => setMoreOpen(false)} />
-          <div className="relative w-full bg-[var(--surface)] border-t border-[var(--border)] rounded-t-3xl p-5 pb-safe animate-sheet-up max-h-[82vh] overflow-y-auto">
+          <div className="relative w-full bg-[var(--surface)] border-t border-[var(--border-strong)] rounded-t-[28px] p-5 pt-2.5 pb-safe animate-sheet-up max-h-[82vh] overflow-y-auto">
+            <div className="flex justify-center mb-3">
+              <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
+            </div>
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="text-base font-bold">All Modules</h3>

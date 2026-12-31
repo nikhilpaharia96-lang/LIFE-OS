@@ -110,32 +110,36 @@ export function Tabs<T extends string>({
   onChange: (id: T) => void;
 }) {
   return (
-    <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 mb-5">
-      {items.map((tab) => {
-        const isActive = tab.id === active;
-        return (
-          <button
-            key={tab.id}
-            onClick={() => onChange(tab.id)}
-            className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-              isActive
-                ? 'bg-[#1266F1] text-white shadow-sm shadow-[#1266F1]/25'
-                : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
-            }`}
-          >
-            {tab.label}
-            {typeof tab.count === 'number' && (
-              <span
-                className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-[var(--surface-muted)] text-[var(--text-muted)]'
-                }`}
-              >
-                {tab.count}
-              </span>
-            )}
-          </button>
-        );
-      })}
+    <div className="mb-5 -mx-1 px-1 overflow-x-auto no-scrollbar">
+      <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[var(--surface-muted)]/85 border border-[var(--border)] min-w-max">
+        {items.map((tab) => {
+          const isActive = tab.id === active;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => onChange(tab.id)}
+              className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold transition-all duration-200 cursor-pointer ${
+                isActive
+                  ? 'bg-[var(--surface)] text-[#1266F1] dark:text-[#60B4FF] shadow-sm shadow-[#0B1F4D]/8 ring-1 ring-[var(--border)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+              }`}
+            >
+              {tab.label}
+              {typeof tab.count === 'number' && (
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] leading-none font-bold tabular-nums ${
+                    isActive
+                      ? 'bg-[#1266F1]/12 text-[#1266F1] dark:bg-[#38A1FF]/20 dark:text-[#60B4FF]'
+                      : 'bg-slate-500/12 text-[var(--text-muted)]'
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -173,15 +177,19 @@ export function Modal({
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div
-        className="absolute inset-0 bg-[#060B18]/60 glass animate-fade-in"
+        className="absolute inset-0 bg-[#050914]/65 glass animate-fade-in"
         onClick={onClose}
       />
       <div
-        className={`relative w-full ${maxWidth} max-h-[92vh] flex flex-col bg-[var(--surface)] border border-[var(--border)] rounded-t-3xl sm:rounded-3xl shadow-2xl animate-sheet-up sm:animate-slide-up overflow-hidden`}
+        className={`relative w-full ${maxWidth} max-h-[92vh] flex flex-col bg-[var(--surface)] border border-[var(--border-strong)] rounded-t-[28px] sm:rounded-[28px] shadow-2xl animate-sheet-up sm:animate-slide-up overflow-hidden`}
       >
-        <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-[var(--border)] shrink-0">
+        {/* Native-feeling mobile bottom sheet drag handle */}
+        <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
+          <div className="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-700" />
+        </div>
+        <div className="flex items-start justify-between gap-3 px-5 py-3.5 sm:py-4 border-b border-[var(--border)] shrink-0">
           <div>
-            <h2 className="text-lg font-bold text-[var(--text)]">{title}</h2>
+            <h2 className="text-lg font-bold tracking-tight text-[var(--text)]">{title}</h2>
             {subtitle && <p className="text-xs text-[var(--text-muted)] mt-0.5">{subtitle}</p>}
           </div>
           <button
@@ -336,23 +344,23 @@ export function StatCard({
   accent?: 'blue' | 'green' | 'amber' | 'rose' | 'purple' | 'cyan';
 }) {
   const accents: Record<string, string> = {
-    blue: 'bg-[#1266F1]/10 text-[#1266F1] dark:bg-[#38A1FF]/15 dark:text-[#38A1FF]',
-    green: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400',
-    amber: 'bg-amber-500/12 text-amber-600 dark:text-amber-400',
-    rose: 'bg-rose-500/12 text-rose-600 dark:text-rose-400',
-    purple: 'bg-violet-500/12 text-violet-600 dark:text-violet-400',
-    cyan: 'bg-sky-500/12 text-sky-600 dark:text-sky-400'
+    blue: 'bg-[#1266F1]/12 text-[#1266F1] ring-[#1266F1]/15 dark:bg-[#38A1FF]/18 dark:text-[#60B4FF] dark:ring-[#38A1FF]/20',
+    green: 'bg-emerald-500/12 text-emerald-600 ring-emerald-500/15 dark:text-emerald-400',
+    amber: 'bg-amber-500/12 text-amber-600 ring-amber-500/15 dark:text-amber-400',
+    rose: 'bg-rose-500/12 text-rose-600 ring-rose-500/15 dark:text-rose-400',
+    purple: 'bg-violet-500/12 text-violet-600 ring-violet-500/15 dark:text-violet-400',
+    cyan: 'bg-sky-500/12 text-sky-600 ring-sky-500/15 dark:text-sky-400'
   };
   return (
-    <Card className="flex items-start justify-between gap-3">
-      <div className="min-w-0">
-        <p className="text-xs font-medium text-[var(--text-muted)] truncate">{label}</p>
-        <p className="text-xl sm:text-2xl font-bold tracking-tight tabular-nums text-[var(--text)] mt-1 truncate">
+    <Card className="flex items-start justify-between gap-3 relative overflow-hidden">
+      <div className="min-w-0 relative">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)] truncate">{label}</p>
+        <p className="text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums text-[var(--text)] mt-1 truncate">
           {value}
         </p>
         {sub && <p className="text-[11px] text-[var(--text-muted)] mt-1 truncate">{sub}</p>}
       </div>
-      <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${accents[accent]}`}>
+      <div className={`w-10 h-10 rounded-2xl ring-1 flex items-center justify-center shrink-0 ${accents[accent]}`}>
         <Icon className="w-5 h-5" />
       </div>
     </Card>
