@@ -52,13 +52,13 @@ export function PinLockScreen({ name, pinHash, pinSalt, onUnlock }: PinLockScree
   };
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-[#060B18] via-[#0B1F4D] to-[#0D2E75] text-white p-6">
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-[#060B18] via-[#14213D] to-[#0D2E75] text-white p-6">
       <div className="w-full max-w-xs flex flex-col items-center animate-slide-up">
         <div className="w-16 h-16 rounded-3xl bg-white/10 border border-white/20 flex items-center justify-center mb-5 shadow-2xl">
-          <Lock className="w-7 h-7 text-[#38A1FF]" />
+          <Lock className="w-7 h-7 text-[#5B7CFA]" />
         </div>
         <h1 className="text-xl font-bold tracking-tight text-center">{name}</h1>
-        <p className="text-xs uppercase tracking-[0.2em] text-blue-200/70 mt-1">Life OS • Private Vault</p>
+        <p className="text-xs tracking-[0.2em] text-blue-200/70 mt-1">Life OS • Private Vault</p>
 
         <div className={`flex items-center gap-3 mt-8 mb-3 ${error ? 'animate-shake' : ''}`}>
           {[0, 1, 2, 3].map((idx) => (
@@ -68,7 +68,7 @@ export function PinLockScreen({ name, pinHash, pinSalt, onUnlock }: PinLockScree
                 pin.length > idx
                   ? error
                     ? 'bg-rose-400 border-rose-400 scale-110'
-                    : 'bg-[#38A1FF] border-[#38A1FF] scale-110 shadow-[0_0_12px_#38A1FF]'
+                    : 'bg-[#5B7CFA] border-[#5B7CFA] scale-110 shadow-[0_0_12px_#5B7CFA]'
                   : 'border-white/35 bg-transparent'
               }`}
             />
@@ -77,7 +77,7 @@ export function PinLockScreen({ name, pinHash, pinSalt, onUnlock }: PinLockScree
             [4, 5].slice(0, pin.length - 4).map((idx) => (
               <div
                 key={idx}
-                className="w-3.5 h-3.5 rounded-full bg-[#38A1FF] border border-[#38A1FF] scale-110 shadow-[0_0_12px_#38A1FF]"
+                className="w-3.5 h-3.5 rounded-full bg-[#5B7CFA] border border-[#5B7CFA] scale-110 shadow-[0_0_12px_#5B7CFA]"
               />
             ))}
         </div>
@@ -100,10 +100,10 @@ export function PinLockScreen({ name, pinHash, pinSalt, onUnlock }: PinLockScree
           <button
             type="button"
             onClick={() => pin.length >= 4 && verify(pin)}
-            className="h-16 rounded-2xl bg-[#1266F1]/25 hover:bg-[#1266F1]/40 active:scale-95 border border-[#38A1FF]/30 flex items-center justify-center transition-all cursor-pointer"
+            className="h-16 rounded-2xl bg-[#2348D6]/25 hover:bg-[#2348D6]/40 active:scale-95 border border-[#5B7CFA]/30 flex items-center justify-center transition-all cursor-pointer"
             title="Unlock"
           >
-            <ShieldCheck className="w-6 h-6 text-[#38A1FF]" />
+            <ShieldCheck className="w-6 h-6 text-[#5B7CFA]" />
           </button>
           <button
             type="button"

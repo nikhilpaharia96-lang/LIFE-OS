@@ -120,8 +120,8 @@ function LifeOSApp() {
 
   if (!ready) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#0B1F4D] text-white gap-4">
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#1266F1] to-[#38A1FF] flex items-center justify-center font-black text-2xl shadow-2xl animate-pulse">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#14213D] text-white gap-4">
+        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2348D6] to-[#5B7CFA] flex items-center justify-center font-black text-2xl shadow-2xl animate-pulse">
           N
         </div>
         <div className="text-center">
@@ -138,7 +138,7 @@ function LifeOSApp() {
         <div className="life-card max-w-md p-6 text-center space-y-3">
           <h1 className="text-lg font-bold text-rose-600">Storage Error</h1>
           <p className="text-sm text-[var(--text-muted)]">{initError}</p>
-          <button onClick={() => window.location.reload()} className="px-4 py-2 rounded-xl bg-[#1266F1] text-white text-sm font-semibold">
+          <button onClick={() => window.location.reload()} className="px-4 py-2 rounded-xl bg-[#2348D6] text-white text-sm font-semibold">
             Retry
           </button>
         </div>
@@ -246,7 +246,7 @@ class ErrorBoundary extends React.Component<
           <div className="life-card max-w-md p-6 text-center space-y-3">
             <h1 className="text-lg font-bold text-rose-600">Something went wrong</h1>
             <p className="text-xs text-[var(--text-muted)]">{this.state.message}</p>
-            <button onClick={() => window.location.reload()} className="px-4 py-2 rounded-xl bg-[#1266F1] text-white text-sm font-semibold">
+            <button onClick={() => window.location.reload()} className="px-4 py-2 rounded-xl bg-[#2348D6] text-white text-sm font-semibold">
               Reload Life OS
             </button>
           </div>

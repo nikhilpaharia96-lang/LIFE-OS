@@ -144,7 +144,7 @@ export function SettingsPage({ theme, onSetTheme, canInstall, isInstalled, onIns
                 key={item.id}
                 onClick={() => onSetTheme(item.id)}
                 className={`flex flex-col items-center gap-1.5 py-3 rounded-2xl border text-xs font-semibold transition-all cursor-pointer ${
-                  active ? 'bg-[#1266F1] text-white border-[#1266F1]' : 'bg-[var(--surface-muted)]/60 border-[var(--border)]'
+                  active ? 'bg-[#2348D6] text-white border-[#2348D6]' : 'bg-[var(--surface-muted)]/60 border-[var(--border)]'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -159,7 +159,7 @@ export function SettingsPage({ theme, onSetTheme, canInstall, isInstalled, onIns
       <Card>
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-[#1266F1]" />
+            <Shield className="w-5 h-5 text-[#2348D6]" />
             <h2 className="text-base font-bold">Private PIN Lock</h2>
           </div>
           <Badge tone={profile?.pinEnabled ? 'green' : 'slate'}>
@@ -235,7 +235,7 @@ export function SettingsPage({ theme, onSetTheme, canInstall, isInstalled, onIns
       <Card className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Smartphone className="w-5 h-5 text-[#1266F1]" />
+            <Smartphone className="w-5 h-5 text-[#2348D6]" />
             <h2 className="text-base font-bold">Android Installation (Free PWA)</h2>
           </div>
           <Badge tone={isInstalled ? 'green' : 'blue'}>{isInstalled ? 'Installed' : 'Web Mode'}</Badge>

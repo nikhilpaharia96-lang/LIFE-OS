@@ -48,7 +48,7 @@ import type {
 
 type FinTab = 'overview' | 'transactions' | 'budgets' | 'goals' | 'business';
 
-const PIE_COLORS = ['#1266F1', '#38A1FF', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'];
+const PIE_COLORS = ['#2348D6', '#5B7CFA', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'];
 
 export function FinancePage() {
   const { showToast } = useToast();
@@ -148,8 +148,8 @@ export function FinancePage() {
   return (
     <div>
       <SectionHeader
-        title="Finance Manager (INR ₹)"
-        subtitle="Personal wealth, budgets, business profit & ₹1 Cr net-worth path"
+        title="Finance"
+        subtitle="Income, spending, savings and net worth"
         action={
           <>
             <input
@@ -202,6 +202,9 @@ export function FinancePage() {
           <Card className="lg:col-span-3">
             <h3 className="text-base font-bold mb-1">6-Month Income vs Expenses vs Savings</h3>
             <p className="text-xs text-[var(--text-muted)] mb-4">All amounts in Indian Rupees (₹)</p>
+            {!monthlySeries.some((m) => Object.values(m).some((v) => typeof v === 'number' && v > 0)) ? (
+              <p className="text-sm text-[var(--text-muted)] py-6">Add your first transaction and the chart shows up here.</p>
+            ) : (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={monthlySeries} margin={{ top: 4, right: 4, left: -10, bottom: 0 }}>
@@ -210,14 +213,15 @@ export function FinancePage() {
                   <YAxis tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} tickFormatter={(v) => `₹${v >= 1000 ? `${v / 1000}k` : v}`} />
                   <Tooltip
                     formatter={(val: number) => formatINR(val)}
-                    contentStyle={{ borderRadius: '12px', background: '#0B1F4D', color: '#fff', border: 'none', fontSize: '12px' }}
+                    contentStyle={{ borderRadius: '12px', background: '#14213D', color: '#fff', border: 'none', fontSize: '12px' }}
                   />
                   <Bar dataKey="income" name="Income" fill="#10B981" radius={[5, 5, 0, 0]} />
                   <Bar dataKey="expense" name="Expense" fill="#EF4444" radius={[5, 5, 0, 0]} />
-                  <Bar dataKey="savings" name="Savings" fill="#1266F1" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="savings" name="Savings" fill="#2348D6" radius={[5, 5, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
+            )}
           </Card>
 
           <Card className="lg:col-span-2">
@@ -265,7 +269,7 @@ export function FinancePage() {
                 key={t}
                 onClick={() => setTypeFilter(t)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold capitalize border cursor-pointer ${
-                  typeFilter === t ? 'bg-[#1266F1] text-white border-[#1266F1]' : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text-muted)]'
+                  typeFilter === t ? 'bg-[#2348D6] text-white border-[#2348D6]' : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text-muted)]'
                 }`}
               >
                 {t}
@@ -289,7 +293,7 @@ export function FinancePage() {
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className={`text-sm sm:text-base font-bold tabular-nums ${
-                      tx.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : tx.type === 'expense' ? 'text-rose-600 dark:text-rose-400' : 'text-[#1266F1] dark:text-[#38A1FF]'
+                      tx.type === 'income' ? 'text-emerald-600 dark:text-emerald-400' : tx.type === 'expense' ? 'text-rose-600 dark:text-rose-400' : 'text-[#2348D6] dark:text-[#5B7CFA]'
                     }`}>
                       {tx.type === 'income' ? '+' : tx.type === 'expense' ? '-' : ''}{formatINR(tx.amount)}
                     </span>
@@ -331,7 +335,7 @@ export function FinancePage() {
                     </div>
                     <div className="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                       <div
-                        className={`h-full rounded-full transition-all ${over ? 'bg-rose-500' : pct > 80 ? 'bg-amber-500' : 'bg-[#1266F1]'}`}
+                        className={`h-full rounded-full transition-all ${over ? 'bg-rose-500' : pct > 80 ? 'bg-amber-500' : 'bg-[#2348D6]'}`}
                         style={{ width: `${Math.min(100, pct)}%` }}
                       />
                     </div>
@@ -352,7 +356,7 @@ export function FinancePage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold flex items-center gap-2"><Target className="w-4 h-4 text-[#1266F1]" /> Financial Goals</h3>
+              <h3 className="text-base font-bold flex items-center gap-2"><Target className="w-4 h-4 text-[#2348D6]" /> Financial Goals</h3>
               <Button size="sm" onClick={() => { setGoalForm({ category: 'Emergency', targetDate: offsetDateISO(180), currentAmount: 0 }); setGoalModal(true); }}>+ Goal</Button>
             </div>
             {finGoals.map((g) => {
@@ -370,11 +374,11 @@ export function FinancePage() {
                     </div>
                   </div>
                   <div className="h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                    <div className="h-full rounded-full bg-gradient-to-r from-[#1266F1] to-emerald-500" style={{ width: `${Math.max(1, pct)}%` }} />
+                    <div className="h-full rounded-full bg-gradient-to-r from-[#2348D6] to-emerald-500" style={{ width: `${Math.max(1, pct)}%` }} />
                   </div>
                   <div className="flex justify-between text-xs tabular-nums">
                     <span className="font-semibold">{formatINR(g.currentAmount)} / {formatINR(g.targetAmount, true)}</span>
-                    <span className="text-[#1266F1] dark:text-[#38A1FF] font-bold">{pct}%</span>
+                    <span className="text-[#2348D6] dark:text-[#5B7CFA] font-bold">{pct}%</span>
                   </div>
                 </Card>
               );
@@ -386,8 +390,8 @@ export function FinancePage() {
               <h3 className="text-base font-bold flex items-center gap-2"><Scale className="w-4 h-4 text-emerald-500" /> Net Worth Items</h3>
               <Button size="sm" onClick={() => { setNwForm({ kind: 'asset', category: 'Cash & Bank', amount: 0 }); setNwModal(true); }}>+ Item</Button>
             </div>
-            <Card className="bg-gradient-to-br from-[#0B1F4D] to-[#1266F1] text-white border-none">
-              <p className="text-xs text-blue-200 uppercase tracking-wider font-semibold">Current Net Worth</p>
+            <Card className="bg-gradient-to-br from-[#14213D] to-[#2348D6] text-white border-none">
+              <p className="text-xs text-blue-200 font-semibold">Current Net Worth</p>
               <p className="text-3xl font-black tabular-nums mt-1">{formatINR(totals.netWorth)}</p>
               <div className="flex gap-4 text-xs text-blue-100 mt-2 tabular-nums">
                 <span>Assets: {formatINR(totals.assets)}</span>
@@ -477,7 +481,7 @@ export function FinancePage() {
             <div><label className="input-label">Account</label><select className="input-field" value={txForm.account || 'UPI'} onChange={(e) => setTxForm({ ...txForm, account: e.target.value as FinanceTransaction['account'] })}><option>UPI</option><option>Bank</option><option>Cash</option><option>Business</option><option>Investments</option></select></div>
             <div><label className="input-label">Date</label><input type="date" className="input-field" value={txForm.date || todayISO()} onChange={(e) => setTxForm({ ...txForm, date: e.target.value })} /></div>
           </div>
-          <label className="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked={Boolean(txForm.isBusiness)} onChange={(e) => setTxForm({ ...txForm, isBusiness: e.target.checked })} className="w-4 h-4 accent-[#1266F1]" /> Business revenue / expense</label>
+          <label className="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked={Boolean(txForm.isBusiness)} onChange={(e) => setTxForm({ ...txForm, isBusiness: e.target.checked })} className="w-4 h-4 accent-[#2348D6]" /> Business revenue / expense</label>
           <div><label className="input-label">Notes</label><textarea className="input-field" value={txForm.notes || ''} onChange={(e) => setTxForm({ ...txForm, notes: e.target.value })} /></div>
           <div className="flex justify-end gap-2 pt-2"><Button variant="outline" onClick={() => setTxModal(false)}>Cancel</Button><Button type="submit">Save</Button></div>
         </form>

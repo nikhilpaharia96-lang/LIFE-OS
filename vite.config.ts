@@ -16,8 +16,8 @@ export default defineConfig({
         name: 'NIKHIL PAHARIA — LIFE OS',
         short_name: 'Life OS',
         description: 'Design Your Life. Build Your Future. Own Your Freedom.',
-        theme_color: '#0B1F4D',
-        background_color: '#0B1F4D',
+        theme_color: '#14213D',
+        background_color: '#14213D',
         display: 'standalone',
         orientation: 'portrait-primary',
         scope: './',
@@ -41,26 +41,7 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true,
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-        navigateFallback: 'index.html',
-        runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'google-fonts-stylesheets',
-              expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 }
-            }
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-webfonts',
-              expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] }
-            }
-          }
-        ]
+        navigateFallback: 'index.html'
       },
       devOptions: { enabled: false }
     })

@@ -135,7 +135,7 @@ export function SkillsBusinessPage() {
                   </div>
                 </div>
                 <div className="p-2.5 rounded-xl bg-[var(--surface-muted)]/60 text-xs text-[var(--text)]">
-                  <span className="font-bold text-[#1266F1] dark:text-[#38A1FF] block mb-0.5">Practical Achievements</span>
+                  <span className="font-bold text-[#2348D6] dark:text-[#5B7CFA] block mb-0.5">Practical Achievements</span>
                   {sk.practicalAchievements || 'Add concrete builds you shipped with this skill.'}
                 </div>
                 {sk.resources && <p className="text-[11px] text-[var(--text-muted)]">Resources: {sk.resources}</p>}
@@ -206,7 +206,7 @@ export function SkillsBusinessPage() {
                   </div>
                   <h3 className="text-base font-bold">{p.name}</h3>
                   <p className="text-xs text-[var(--text-muted)]">{p.description}</p>
-                  <p className="text-[11px] font-semibold text-[#1266F1] dark:text-[#38A1FF]">{p.techStack}</p>
+                  <p className="text-[11px] font-semibold text-[#2348D6] dark:text-[#5B7CFA]">{p.techStack}</p>
                   {(p.liveUrl || p.repoUrl) && (
                     <div className="flex gap-3 pt-1">
                       {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer" className="text-xs font-semibold inline-flex items-center gap-1 hover:underline"><ExternalLink className="w-3 h-3" /> Live</a>}
@@ -251,7 +251,7 @@ export function SkillsBusinessPage() {
                   </div>
                 </div>
                 {c.notes && <p className="text-xs text-[var(--text-muted)]">{c.notes}</p>}
-                {c.nextFollowUp && <p className="text-[11px] font-medium text-[#1266F1] dark:text-[#38A1FF]">Follow-up: {formatDate(c.nextFollowUp)}</p>}
+                {c.nextFollowUp && <p className="text-[11px] font-medium text-[#2348D6] dark:text-[#5B7CFA]">Follow-up: {formatDate(c.nextFollowUp)}</p>}
               </Card>
             ))}
           </div>
@@ -353,7 +353,7 @@ export function SkillsBusinessPage() {
             <div><label className="input-label">Live URL</label><input className="input-field" value={projForm.liveUrl || ''} onChange={(e) => setProjForm({ ...projForm, liveUrl: e.target.value })} /></div>
             <div><label className="input-label">Repo URL</label><input className="input-field" value={projForm.repoUrl || ''} onChange={(e) => setProjForm({ ...projForm, repoUrl: e.target.value })} /></div>
           </div>
-          <label className="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked={Boolean(projForm.featuredInPortfolio)} onChange={(e) => setProjForm({ ...projForm, featuredInPortfolio: e.target.checked })} className="w-4 h-4 accent-[#1266F1]" /> Featured in Portfolio</label>
+          <label className="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked={Boolean(projForm.featuredInPortfolio)} onChange={(e) => setProjForm({ ...projForm, featuredInPortfolio: e.target.checked })} className="w-4 h-4 accent-[#2348D6]" /> Featured in Portfolio</label>
           <div><label className="input-label">Description</label><textarea className="input-field" value={projForm.description || ''} onChange={(e) => setProjForm({ ...projForm, description: e.target.value })} /></div>
           <div className="flex justify-end gap-2 pt-2"><Button variant="outline" onClick={() => setProjModal(false)}>Cancel</Button><Button type="submit">Save</Button></div>
         </form>

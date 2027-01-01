@@ -34,7 +34,7 @@ interface LiveWorkoutPlayerProps {
 
 const KIND_LABELS: Record<SetKind, { label: string; color: string; next: SetKind }> = {
   W: { label: 'W', color: 'bg-amber-500/20 text-amber-700 dark:text-amber-300', next: 'N' },
-  N: { label: 'N', color: 'bg-[#1266F1]/15 text-[#1266F1] dark:text-[#60B4FF]', next: 'D' },
+  N: { label: 'N', color: 'bg-[#2348D6]/15 text-[#2348D6] dark:text-[#8EA6FF]', next: 'D' },
   D: { label: 'D', color: 'bg-violet-500/20 text-violet-700 dark:text-violet-300', next: 'F' },
   F: { label: 'F', color: 'bg-rose-500/20 text-rose-700 dark:text-rose-300', next: 'W' }
 };
@@ -200,7 +200,7 @@ export function LiveWorkoutPlayer({ open, routine, onClose, onSaved }: LiveWorko
   return (
     <div className="fixed inset-0 z-[70] flex flex-col bg-[var(--bg)] text-[var(--text)] animate-fade-in">
       {/* Sticky Top Player Header */}
-      <div className="sticky top-0 z-10 px-4 py-3 bg-[#0B1F4D] text-white flex items-center justify-between gap-2 shadow-md">
+      <div className="sticky top-0 z-10 px-4 py-3 bg-[#14213D] text-white flex items-center justify-between gap-2 shadow-md">
         <div className="min-w-0">
           <input
             value={title}
@@ -224,7 +224,7 @@ export function LiveWorkoutPlayer({ open, routine, onClose, onSaved }: LiveWorko
 
       {/* Live Rest Timer Banner */}
       {restSec > 0 && (
-        <div className="px-4 py-2.5 bg-[#1266F1] text-white flex items-center justify-between text-xs font-semibold">
+        <div className="px-4 py-2.5 bg-[#2348D6] text-white flex items-center justify-between text-xs font-semibold">
           <span className="flex items-center gap-2 tabular-nums">
             <Timer className="w-4 h-4 animate-pulse" /> Rest Timer: <strong className="text-sm">{fmtTime(restSec)}</strong>
           </span>
@@ -247,7 +247,7 @@ export function LiveWorkoutPlayer({ open, routine, onClose, onSaved }: LiveWorko
                 key={sec}
                 onClick={() => setDefaultRest(sec)}
                 className={`px-2.5 py-1 rounded-lg font-semibold cursor-pointer ${
-                  defaultRest === sec ? 'bg-[#1266F1] text-white' : 'bg-[var(--surface)] border border-[var(--border)]'
+                  defaultRest === sec ? 'bg-[#2348D6] text-white' : 'bg-[var(--surface)] border border-[var(--border)]'
                 }`}
               >
                 {sec}s
@@ -266,7 +266,7 @@ export function LiveWorkoutPlayer({ open, routine, onClose, onSaved }: LiveWorko
               {block.instructions.length > 0 && (
                 <button
                   onClick={() => setInfoBlock(block)}
-                  className="p-2 rounded-xl bg-[var(--surface-muted)] text-[#1266F1] dark:text-[#38A1FF] cursor-pointer"
+                  className="p-2 rounded-xl bg-[var(--surface-muted)] text-[#2348D6] dark:text-[#5B7CFA] cursor-pointer"
                   title="Form Instructions"
                 >
                   <Info className="w-4 h-4" />
@@ -274,7 +274,7 @@ export function LiveWorkoutPlayer({ open, routine, onClose, onSaved }: LiveWorko
               )}
             </div>
 
-            <div className="grid grid-cols-12 gap-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] px-1">
+            <div className="grid grid-cols-12 gap-2 text-[10px] font-bold text-[var(--text-muted)] px-1">
               <span className="col-span-2">Set</span>
               <span className="col-span-4">Weight (kg)</span>
               <span className="col-span-4">{block.timed ? 'Time' : 'Reps'}</span>
@@ -344,7 +344,7 @@ export function LiveWorkoutPlayer({ open, routine, onClose, onSaved }: LiveWorko
                     )
                   )
                 }
-                className="text-xs font-semibold text-[#1266F1] dark:text-[#38A1FF] inline-flex items-center gap-1 cursor-pointer"
+                className="text-xs font-semibold text-[#2348D6] dark:text-[#5B7CFA] inline-flex items-center gap-1 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Set
               </button>

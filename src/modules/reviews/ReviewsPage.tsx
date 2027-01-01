@@ -104,7 +104,7 @@ export function ReviewsPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                   <div className="p-2.5 rounded-xl bg-[var(--surface-muted)]/60"><strong className="block mb-0.5">Context</strong>{d.context}</div>
                   <div className="p-2.5 rounded-xl bg-[var(--surface-muted)]/60"><strong className="block mb-0.5">Options Considered</strong>{d.optionsConsidered}</div>
-                  <div className="p-2.5 rounded-xl bg-[#1266F1]/8"><strong className="block mb-0.5 text-[#1266F1] dark:text-[#38A1FF]">Decision Made</strong>{d.decisionMade}</div>
+                  <div className="p-2.5 rounded-xl bg-[#2348D6]/8"><strong className="block mb-0.5 text-[#2348D6] dark:text-[#5B7CFA]">Decision Made</strong>{d.decisionMade}</div>
                   <div className="p-2.5 rounded-xl bg-emerald-500/8"><strong className="block mb-0.5 text-emerald-700 dark:text-emerald-300">Expected Outcome</strong>{d.expectedOutcome}</div>
                 </div>
                 {d.actualOutcome && <p className="text-xs text-[var(--text-muted)]"><strong>Actual Outcome:</strong> {d.actualOutcome}</p>}
@@ -136,7 +136,7 @@ export function ReviewsPage() {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
                 <div className="p-3 rounded-xl bg-emerald-500/8"><strong className="text-emerald-700 dark:text-emerald-300 block mb-0.5">What did I accomplish?</strong>{r.accomplished || '—'}</div>
-                <div className="p-3 rounded-xl bg-[#1266F1]/8"><strong className="text-[#1266F1] dark:text-[#38A1FF] block mb-0.5">What did I learn?</strong>{r.learned || '—'}</div>
+                <div className="p-3 rounded-xl bg-[#2348D6]/8"><strong className="text-[#2348D6] dark:text-[#5B7CFA] block mb-0.5">What did I learn?</strong>{r.learned || '—'}</div>
                 <div className="p-3 rounded-xl bg-rose-500/8"><strong className="text-rose-700 dark:text-rose-300 block mb-0.5">What went wrong?</strong>{r.wentWrong || '—'}</div>
                 <div className="p-3 rounded-xl bg-amber-500/10"><strong className="text-amber-800 dark:text-amber-300 block mb-0.5">What should I improve?</strong>{r.toImprove || '—'}</div>
               </div>

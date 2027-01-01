@@ -189,7 +189,7 @@ export function TasksPage() {
           {done ? (
             <CheckCircle2 className="w-5 h-5 text-emerald-500" />
           ) : (
-            <Circle className="w-5 h-5 text-[var(--text-muted)] hover:text-[#1266F1]" />
+            <Circle className="w-5 h-5 text-[var(--text-muted)] hover:text-[#2348D6]" />
           )}
         </button>
         <div className="min-w-0 flex-1">
@@ -207,10 +207,10 @@ export function TasksPage() {
               </button>
               <button
                 onClick={() => toggleBigThree(t)}
-                className={`p-1.5 rounded-lg hover:bg-[var(--surface-muted)] cursor-pointer ${t.isBigThree ? 'text-[#1266F1]' : 'text-[var(--text-muted)]'}`}
+                className={`p-1.5 rounded-lg hover:bg-[var(--surface-muted)] cursor-pointer ${t.isBigThree ? 'text-[#2348D6]' : 'text-[var(--text-muted)]'}`}
                 title="Toggle Big 3"
               >
-                <Flame className={`w-3.5 h-3.5 ${t.isBigThree ? 'fill-[#1266F1]/25' : ''}`} />
+                <Flame className={`w-3.5 h-3.5 ${t.isBigThree ? 'fill-[#2348D6]/25' : ''}`} />
               </button>
               <button
                 onClick={() => openEdit(t)}
@@ -237,7 +237,7 @@ export function TasksPage() {
               <Clock className="w-3 h-3" /> {formatRelativeDate(t.dueDate)}
             </span>
             {t.goalId && goalMap[t.goalId] && (
-              <span className="text-[11px] text-[#1266F1] dark:text-[#38A1FF] font-medium truncate max-w-[180px]">
+              <span className="text-[11px] text-[#2348D6] dark:text-[#5B7CFA] font-medium truncate max-w-[180px]">
                 Goal: {goalMap[t.goalId]}
               </span>
             )}
@@ -255,8 +255,8 @@ export function TasksPage() {
   return (
     <div>
       <SectionHeader
-        title="Task Manager"
-        subtitle="Single central task database linked across goals & projects"
+        title="Tasks"
+        subtitle="Everything you need to do, linked to your goals"
         action={
           <Button onClick={openCreate}>
             <Plus className="w-4 h-4" /> New Task
@@ -430,7 +430,7 @@ export function TasksPage() {
                 type="checkbox"
                 checked={Boolean(editing.isBigThree)}
                 onChange={(e) => setEditing({ ...editing, isBigThree: e.target.checked })}
-                className="w-4 h-4 accent-[#1266F1]"
+                className="w-4 h-4 accent-[#2348D6]"
               />
               Today&apos;s Big 3
             </label>

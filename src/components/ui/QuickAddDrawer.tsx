@@ -25,7 +25,7 @@ interface QuickAddDrawerProps {
 }
 
 const ACTION_META: { id: QuickAddType; label: string; icon: React.ComponentType<{ className?: string }>; color: string }[] = [
-  { id: 'task', label: 'Add Task', icon: CheckSquare, color: 'text-[#1266F1] bg-[#1266F1]/10' },
+  { id: 'task', label: 'Add Task', icon: CheckSquare, color: 'text-[#2348D6] bg-[#2348D6]/10' },
   { id: 'goal', label: 'Add Goal', icon: Target, color: 'text-violet-600 bg-violet-500/10' },
   { id: 'expense', label: 'Add Expense', icon: TrendingDown, color: 'text-rose-600 bg-rose-500/10' },
   { id: 'income', label: 'Add Income', icon: TrendingUp, color: 'text-emerald-600 bg-emerald-500/10' },
@@ -410,7 +410,7 @@ export function QuickAddDrawer({ open, type, onClose, onSelectType }: QuickAddDr
                     type="checkbox"
                     checked={isBigThree}
                     onChange={(e) => setIsBigThree(e.target.checked)}
-                    className="w-4 h-4 rounded accent-[#1266F1]"
+                    className="w-4 h-4 rounded accent-[#2348D6]"
                   />
                   Pin to Today&apos;s Big 3
                 </label>

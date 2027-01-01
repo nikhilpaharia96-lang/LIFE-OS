@@ -136,11 +136,11 @@ export function YouTubePage() {
                   )}
                   <div className="flex items-center gap-4 text-xs">
                     <label className="flex items-center gap-1.5 cursor-pointer">
-                      <input type="checkbox" checked={v.editingDone} onChange={(e) => db.videos.update(v.id, { editingDone: e.target.checked })} className="accent-[#1266F1]" />
+                      <input type="checkbox" checked={v.editingDone} onChange={(e) => db.videos.update(v.id, { editingDone: e.target.checked })} className="accent-[#2348D6]" />
                       Editing Done
                     </label>
                     <label className="flex items-center gap-1.5 cursor-pointer">
-                      <input type="checkbox" checked={v.thumbnailDone} onChange={(e) => db.videos.update(v.id, { thumbnailDone: e.target.checked })} className="accent-[#1266F1]" />
+                      <input type="checkbox" checked={v.thumbnailDone} onChange={(e) => db.videos.update(v.id, { thumbnailDone: e.target.checked })} className="accent-[#2348D6]" />
                       Thumbnail Ready
                     </label>
                   </div>
@@ -158,7 +158,7 @@ export function YouTubePage() {
             .map((v) => (
               <Card key={v.id} className="p-3.5 flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-semibold text-[#1266F1] dark:text-[#38A1FF]">
+                  <p className="text-xs font-semibold text-[#2348D6] dark:text-[#5B7CFA]">
                     {formatDate(v.scheduledDate || v.publishedDate)}
                   </p>
                   <p className="text-sm font-bold">{v.title}</p>
@@ -211,8 +211,8 @@ export function YouTubePage() {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" vertical={false} />
                   <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
                   <YAxis tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                  <Tooltip contentStyle={{ borderRadius: '12px', background: '#0B1F4D', color: '#fff', border: 'none', fontSize: '12px' }} />
-                  <Area type="monotone" dataKey="subs" name="Subscribers" stroke="#1266F1" fill="#38A1FF" fillOpacity={0.22} strokeWidth={3} />
+                  <Tooltip contentStyle={{ borderRadius: '12px', background: '#14213D', color: '#fff', border: 'none', fontSize: '12px' }} />
+                  <Area type="monotone" dataKey="subs" name="Subscribers" stroke="#2348D6" fill="#5B7CFA" fillOpacity={0.22} strokeWidth={3} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>

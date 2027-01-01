@@ -152,7 +152,7 @@ export function GrowthPlannerPage() {
     <div className="space-y-4">
       <SectionHeader
         title="Growth Planner"
-        subtitle="Today Action Plan • Weekly Habits • 5:30 AM–10 PM Time Block • 5-Year Millionaire Plan"
+        subtitle="Today's plan, habits and your 5-year path"
         action={
           <Button size="sm" variant="secondary" onClick={handleNotionSync} disabled={syncing}>
             <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
@@ -188,7 +188,7 @@ export function GrowthPlannerPage() {
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[#1266F1]" />
+              <Calendar className="w-4 h-4 text-[#2348D6]" />
               <input
                 type="date"
                 className="input-field !w-auto !py-2 !text-sm"
@@ -205,7 +205,7 @@ export function GrowthPlannerPage() {
                   title={m.label}
                   className={`w-9 h-9 rounded-xl text-lg flex items-center justify-center transition-all cursor-pointer ${
                     plan.mood === m.level
-                      ? 'bg-[#1266F1]/20 ring-2 ring-[#1266F1] scale-110'
+                      ? 'bg-[#2348D6]/20 ring-2 ring-[#2348D6] scale-110'
                       : 'bg-[var(--surface)] border border-[var(--border)] opacity-70 hover:opacity-100'
                   }`}
                 >
@@ -216,11 +216,11 @@ export function GrowthPlannerPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* SUCCESS LIST */}
+            {/* Success list */}
             <Card className="space-y-3 border-emerald-500/20">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
-                  <Trophy className="w-4 h-4" /> SUCCESS LIST
+                  <Trophy className="w-4 h-4" /> Success list
                 </h3>
                 <Badge tone="green">
                   {plan.successList.filter((i) => i.done).length}/{plan.successList.length}
@@ -262,11 +262,11 @@ export function GrowthPlannerPage() {
               </form>
             </Card>
 
-            {/* NOT TO-DO LIST */}
+            {/* Not-to-do list */}
             <Card className="space-y-3 border-rose-500/20">
               <div className="flex items-center justify-between">
                 <h3 className="text-sm font-bold text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
-                  <Ban className="w-4 h-4" /> NOT TO-DO LIST
+                  <Ban className="w-4 h-4" /> Not-to-do list
                 </h3>
                 <Badge tone="red">
                   {plan.notToDoList.filter((i) => i.done).length}/{plan.notToDoList.length} Avoided
@@ -390,7 +390,7 @@ export function GrowthPlannerPage() {
           <Card className="overflow-x-auto !p-0">
             <table className="w-full min-w-[620px] text-sm">
               <thead>
-                <tr className="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                <tr className="border-b border-[var(--border)] text-[11px] text-[var(--text-muted)]">
                   <th className="text-left px-4 py-3 font-semibold">Habit</th>
                   {DAY_KEYS.map((d) => (
                     <th key={d} className="px-2 py-3 text-center font-semibold">{d}</th>
@@ -412,8 +412,8 @@ export function GrowthPlannerPage() {
                             onClick={() => toggleHabitDay(h, d)}
                             className={`w-7 h-7 rounded-lg inline-flex items-center justify-center transition-all cursor-pointer ${
                               h.days[d]
-                                ? 'bg-[#1266F1] text-white shadow-sm'
-                                : 'bg-[var(--surface-muted)] text-transparent hover:border hover:border-[#1266F1]/40'
+                                ? 'bg-[#2348D6] text-white shadow-sm'
+                                : 'bg-[var(--surface-muted)] text-transparent hover:border hover:border-[#2348D6]/40'
                             }`}
                           >
                             ✓
@@ -436,7 +436,7 @@ export function GrowthPlannerPage() {
           </Card>
 
           <Card className="p-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">Hafte ka Target</h4>
+            <h4 className="text-xs font-bold text-[var(--text-muted)] mb-2">Hafte ka Target</h4>
             <div className="flex flex-wrap gap-2">
               {NOTION_WEEKLY_TARGETS.map((t) => (
                 <Badge key={t} tone="cyan">{t}</Badge>
@@ -449,19 +449,19 @@ export function GrowthPlannerPage() {
       {/* WEEKLY TIME BLOCK */}
       {tab === 'timetable' && (
         <div className="space-y-4">
-          <div className="life-card p-3.5 bg-blue-500/8 border-[#1266F1]/25 flex items-center justify-between flex-wrap gap-2 text-xs">
+          <div className="life-card p-3.5 bg-blue-500/8 border-[#2348D6]/25 flex items-center justify-between flex-wrap gap-2 text-xs">
             <span className="flex items-center gap-2 font-semibold">
-              <Clock className="w-4 h-4 text-[#1266F1]" /> Daily Routine: 5:30 AM → 10:00 PM (Today column highlighted)
+              <Clock className="w-4 h-4 text-[#2348D6]" /> Daily Routine: 5:30 AM → 10:00 PM (Today column highlighted)
             </span>
             <Badge tone="blue">Exam Mode: 16 Apr – 30 May 2027</Badge>
           </div>
           <Card className="overflow-x-auto !p-0">
             <table className="w-full min-w-[780px] text-xs">
               <thead>
-                <tr className="bg-[#0B1F4D] text-white">
-                  <th className="px-3 py-2.5 text-left font-bold sticky left-0 bg-[#0B1F4D]">Time</th>
+                <tr className="bg-[#14213D] text-white">
+                  <th className="px-3 py-2.5 text-left font-bold sticky left-0 bg-[#14213D]">Time</th>
                   {(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const).map((col) => (
-                    <th key={col} className={`px-2.5 py-2.5 text-left font-bold uppercase ${activeColKey === col ? 'bg-[#1266F1]' : ''}`}>
+                    <th key={col} className={`px-2.5 py-2.5 text-left font-bold uppercase ${activeColKey === col ? 'bg-[#2348D6]' : ''}`}>
                       {col}
                     </th>
                   ))}
@@ -477,7 +477,7 @@ export function GrowthPlannerPage() {
                       <td
                         key={col}
                         className={`px-2.5 py-2 whitespace-nowrap ${
-                          activeColKey === col ? 'bg-[#1266F1]/8 font-semibold' : ''
+                          activeColKey === col ? 'bg-[#2348D6]/8 font-semibold' : ''
                         }`}
                       >
                         {row[col]}
@@ -496,7 +496,7 @@ export function GrowthPlannerPage() {
         <div className="space-y-4">
           <Card>
             <h3 className="text-base font-bold flex items-center gap-2 mb-3">
-              <Sparkles className="w-4 h-4 text-[#1266F1]" /> My Life Dreams
+              <Sparkles className="w-4 h-4 text-[#2348D6]" /> My Life Dreams
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               {NOTION_LIFE_DREAMS.map((d) => (
@@ -544,7 +544,7 @@ export function GrowthPlannerPage() {
                 <ul className="space-y-1.5 text-sm pt-1">
                   {sec.list.map((g) => (
                     <li key={g} className="flex items-start gap-2">
-                      <span className="text-[#1266F1] mt-0.5">•</span>
+                      <span className="text-[#2348D6] mt-0.5">•</span>
                       <span>{g}</span>
                     </li>
                   ))}
@@ -568,7 +568,7 @@ export function GrowthPlannerPage() {
               ))}
             </div>
             <div className="pt-2 border-t border-[var(--border)]">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">📚 Revision Plan (Jan–May 2027)</h4>
+              <h4 className="text-xs font-bold text-[var(--text-muted)] mb-2">📚 Revision Plan (Jan–May 2027)</h4>
               <div className="space-y-1.5">
                 {NOTION_REVISION_PLAN.map((rp) => {
                   const done = Boolean(revChecks[rp.id]);

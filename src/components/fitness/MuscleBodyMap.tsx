@@ -43,8 +43,8 @@ interface MuscleBodyMapProps {
 
 function heatColor(sets: number): string {
   if (!sets || sets <= 0) return 'rgba(148,163,184,0.28)';
-  if (sets <= 3) return '#38A1FF';
-  if (sets <= 7) return '#1266F1';
+  if (sets <= 3) return '#5B7CFA';
+  if (sets <= 7) return '#2348D6';
   if (sets <= 12) return '#F59E0B';
   return '#EF4444';
 }
@@ -62,7 +62,7 @@ export function MuscleBodyMap({ muscleSets, selectedMuscle, onSelectMuscle }: Mu
     const view = DATA.male[side];
     return (
       <div className="flex flex-col items-center">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)] mb-2">
+        <span className="text-[11px] font-bold text-[var(--text-muted)] mb-2">
           {label}
         </span>
         <svg
@@ -125,15 +125,15 @@ export function MuscleBodyMap({ muscleSets, selectedMuscle, onSelectMuscle }: Mu
       <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)] text-xs">
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" /> Rested</span>
-          <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#38A1FF]" /> 1–3 sets</span>
-          <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#1266F1]" /> 4–7 sets</span>
+          <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#5B7CFA]" /> 1–3 sets</span>
+          <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#2348D6]" /> 4–7 sets</span>
           <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> 8–12 sets</span>
           <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-rose-500" /> Heavy (13+)</span>
         </div>
         <div className="font-semibold text-[var(--text)]">
           {active ? (
             <span>
-              {MUSCLE_LABELS[active] || active}: <strong className="text-[#1266F1] dark:text-[#38A1FF] tabular-nums">{muscleSets[active] || 0} sets</strong>
+              {MUSCLE_LABELS[active] || active}: <strong className="text-[#2348D6] dark:text-[#5B7CFA] tabular-nums">{muscleSets[active] || 0} sets</strong>
             </span>
           ) : (
             <span className="text-[var(--text-muted)] tabular-nums">{totalSets} sets (7 days)</span>

@@ -320,7 +320,7 @@ export function FitnessPage() {
           </div>
 
           <Card className="p-3.5 text-xs text-[var(--text-muted)] flex items-start gap-2.5">
-            <HeartPulse className="w-4 h-4 text-[#1266F1] shrink-0 mt-0.5" />
+            <HeartPulse className="w-4 h-4 text-[#2348D6] shrink-0 mt-0.5" />
             <span>
               Powered by <strong className="text-[var(--text)]">DuarteSantos8/openGym</strong> starter routines (CC-BY-4.0) &amp; exercise catalogue, and <strong className="text-[var(--text)]">melihcolpan/MuscleMap</strong> (MIT) SVG body geometry — running 100% offline inside your Life OS.
             </span>
@@ -469,7 +469,7 @@ export function FitnessPage() {
 
           {exercises.length > 0 && (
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">My Saved Library ({exercises.length})</h3>
+              <h3 className="text-xs font-bold text-[var(--text-muted)] mb-2">My Saved Library ({exercises.length})</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {exercises.map((ex) => (
                   <Card key={ex.id} className="p-3.5 flex items-start justify-between gap-2">
@@ -486,7 +486,7 @@ export function FitnessPage() {
           )}
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-2">
+            <h3 className="text-xs font-bold text-[var(--text-muted)] mb-2">
               openGym Built-in Catalogue ({filteredCatalogue.length})
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -501,7 +501,7 @@ export function FitnessPage() {
                     {ex.description && <p className="text-xs text-[var(--text-muted)] mt-1 line-clamp-2">{ex.description}</p>}
                   </div>
                   <div className="flex items-center justify-between pt-2 border-t border-[var(--border)]">
-                    <button onClick={() => setInspectEx(ex)} className="text-xs font-semibold text-[#1266F1] dark:text-[#38A1FF] inline-flex items-center gap-1 cursor-pointer">
+                    <button onClick={() => setInspectEx(ex)} className="text-xs font-semibold text-[#2348D6] dark:text-[#5B7CFA] inline-flex items-center gap-1 cursor-pointer">
                       <Info className="w-3.5 h-3.5" /> Form Guide
                     </button>
                     <Button size="sm" variant="secondary" onClick={() => addCatalogueToLibrary(ex)}>+ Save</Button>
@@ -553,8 +553,8 @@ export function FitnessPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" vertical={false} />
                     <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
                     <YAxis domain={['auto', 'auto']} tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                    <Tooltip contentStyle={{ borderRadius: '12px', background: '#0B1F4D', color: '#fff', border: 'none', fontSize: '12px' }} />
-                    <Line type="monotone" dataKey="weight" stroke="#1266F1" strokeWidth={3} dot={{ r: 4, fill: '#38A1FF' }} />
+                    <Tooltip contentStyle={{ borderRadius: '12px', background: '#14213D', color: '#fff', border: 'none', fontSize: '12px' }} />
+                    <Line type="monotone" dataKey="weight" stroke="#2348D6" strokeWidth={3} dot={{ r: 4, fill: '#5B7CFA' }} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

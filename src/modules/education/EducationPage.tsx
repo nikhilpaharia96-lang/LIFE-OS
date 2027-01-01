@@ -164,7 +164,7 @@ export function EducationPage() {
   return (
     <div>
       <SectionHeader
-        title="Education & Chemistry HQ"
+        title="Education"
         subtitle={currentSem ? `${currentSem.name} • ${currentSem.term}` : 'Manage semesters, syllabus, PYQs & exams'}
         action={
           <>
@@ -264,13 +264,13 @@ export function EducationPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.2)" vertical={false} />
                     <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
                     <YAxis tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                    <Tooltip contentStyle={{ borderRadius: '12px', background: '#0B1F4D', color: '#fff', border: 'none', fontSize: '12px' }} />
-                    <Bar dataKey="hours" name="Hours" fill="#1266F1" radius={[6, 6, 0, 0]} />
+                    <Tooltip contentStyle={{ borderRadius: '12px', background: '#14213D', color: '#fff', border: 'none', fontSize: '12px' }} />
+                    <Bar dataKey="hours" name="Hours" fill="#2348D6" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
               <div className="mt-4 pt-3 border-t border-[var(--border)]">
-                <h4 className="text-xs font-bold uppercase tracking-wide text-rose-600 dark:text-rose-400 mb-2">
+                <h4 className="text-xs font-bold text-rose-600 dark:text-rose-400 mb-2">
                   Weak Topics Needing Rescue ({stats.red})
                 </h4>
                 <div className="space-y-1.5">
@@ -279,7 +279,7 @@ export function EducationPage() {
                       <span className="font-medium truncate pr-2">{t.title}</span>
                       <button
                         onClick={() => db.syllabusTopics.update(t.id, { status: 'yellow', revisionCount: t.revisionCount + 1, lastRevised: todayISO() })}
-                        className="shrink-0 text-[11px] font-bold text-[#1266F1] dark:text-[#38A1FF] cursor-pointer"
+                        className="shrink-0 text-[11px] font-bold text-[#2348D6] dark:text-[#5B7CFA] cursor-pointer"
                       >
                         Mark Revised →
                       </button>
@@ -308,7 +308,7 @@ export function EducationPage() {
                   onClick={() => setStatusFilter(st)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${
                     statusFilter === st
-                      ? 'bg-[#1266F1] text-white border-[#1266F1]'
+                      ? 'bg-[#2348D6] text-white border-[#2348D6]'
                       : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text-muted)]'
                   }`}
                 >
@@ -378,10 +378,10 @@ export function EducationPage() {
       {/* STUDY TIMER & SESSIONS */}
       {tab === 'study' && (
         <div className="space-y-4">
-          <Card className="bg-gradient-to-br from-[#0B1F4D] to-[#1266F1] text-white border-none">
+          <Card className="bg-gradient-to-br from-[#14213D] to-[#2348D6] text-white border-none">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <p className="text-xs uppercase tracking-widest text-blue-200 font-semibold">Live Study Focus Timer</p>
+                <p className="text-xs text-blue-200 font-semibold">Live Study Focus Timer</p>
                 <p className="text-4xl sm:text-5xl font-black tabular-nums tracking-tight mt-1">{formatTimer(timerSeconds)}</p>
               </div>
               <div className="flex flex-col sm:flex-row gap-2 flex-1 md:max-w-md">
@@ -402,7 +402,7 @@ export function EducationPage() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setTimerRunning((r) => !r)}
-                  className="px-4 py-2.5 rounded-xl bg-white text-[#0B1F4D] font-bold text-sm inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-white text-[#14213D] font-bold text-sm inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {timerRunning ? <><Pause className="w-4 h-4" /> Pause</> : <><Play className="w-4 h-4" /> Start</>}
                 </button>
@@ -440,7 +440,7 @@ export function EducationPage() {
                   {s.notes && <p className="text-xs text-[var(--text-muted)]">{s.notes}</p>}
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="text-sm font-bold tabular-nums text-[#1266F1] dark:text-[#38A1FF]">{formatDuration(s.durationMinutes)}</span>
+                  <span className="text-sm font-bold tabular-nums text-[#2348D6] dark:text-[#5B7CFA]">{formatDuration(s.durationMinutes)}</span>
                   <button onClick={() => db.studySessions.delete(s.id)} className="p-1.5 rounded-lg hover:bg-rose-500/10 text-[var(--text-muted)] hover:text-rose-600 cursor-pointer"><Trash2 className="w-3.5 h-3.5" /></button>
                 </div>
               </Card>
@@ -529,7 +529,7 @@ export function EducationPage() {
                     <div className="flex items-center gap-3 shrink-0">
                       {pct !== null && (
                         <div className="text-right">
-                          <p className="text-base font-bold tabular-nums text-[#1266F1] dark:text-[#38A1FF]">{ex.scoredMarks}/{ex.maxMarks}</p>
+                          <p className="text-base font-bold tabular-nums text-[#2348D6] dark:text-[#5B7CFA]">{ex.scoredMarks}/{ex.maxMarks}</p>
                           <p className="text-[11px] font-semibold text-emerald-600">{pct}%</p>
                         </div>
                       )}
@@ -632,7 +632,7 @@ export function EducationPage() {
               <option value="red">RED — Weak</option>
             </select>
           </div>
-          <label className="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked={Boolean(topicForm.pyqImportant)} onChange={(e) => setTopicForm({ ...topicForm, pyqImportant: e.target.checked })} className="w-4 h-4 accent-[#1266F1]" /> Frequently asked in PYQs</label>
+          <label className="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked={Boolean(topicForm.pyqImportant)} onChange={(e) => setTopicForm({ ...topicForm, pyqImportant: e.target.checked })} className="w-4 h-4 accent-[#2348D6]" /> Frequently asked in PYQs</label>
           <div><label className="input-label">Notes</label><textarea className="input-field min-h-[60px]" value={topicForm.notes || ''} onChange={(e) => setTopicForm({ ...topicForm, notes: e.target.value })} /></div>
           <div className="flex justify-end gap-2 pt-2"><Button variant="outline" onClick={() => setTopicModal(false)}>Cancel</Button><Button type="submit">Save Topic</Button></div>
         </form>

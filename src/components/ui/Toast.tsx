@@ -37,7 +37,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               t.kind === 'error'
                 ? 'bg-rose-600/95 text-white border-rose-500/40'
                 : t.kind === 'info'
-                ? 'bg-[#0B1F4D]/95 text-white border-white/15'
+                ? 'bg-[#14213D]/95 text-white border-white/15'
                 : 'bg-emerald-600/95 text-white border-emerald-500/40'
             }`}
           >

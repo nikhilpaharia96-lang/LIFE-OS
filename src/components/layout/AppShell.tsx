@@ -141,14 +141,14 @@ export function AppShell({
   return (
     <div className="min-h-screen flex bg-[var(--bg)] text-[var(--text)]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex flex-col w-64 shrink-0 sticky top-0 h-screen bg-[#0B1F4D] text-white border-r border-white/10">
+      <aside className="hidden lg:flex flex-col w-64 shrink-0 sticky top-0 h-screen bg-[#14213D] text-white border-r border-white/10">
         <div className="px-5 pt-5 pb-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#1266F1] to-[#38A1FF] flex items-center justify-center shadow-lg shadow-[#1266F1]/40 font-black text-lg">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#2348D6] to-[#5B7CFA] flex items-center justify-center shadow-lg shadow-[#2348D6]/40 font-black text-lg">
             N
           </div>
           <div className="min-w-0">
             <p className="font-bold text-sm tracking-tight truncate">NIKHIL PAHARIA</p>
-            <p className="text-[10px] tracking-[0.18em] text-[#38A1FF] font-semibold uppercase">Life OS</p>
+            <p className="text-[10px] tracking-[0.18em] text-[#5B7CFA] font-semibold uppercase">Life OS</p>
           </div>
         </div>
 
@@ -167,7 +167,7 @@ export function AppShell({
         <nav className="flex-1 overflow-y-auto px-3 space-y-5 pb-4">
           {(['Core', 'Growth', 'System'] as const).map((group) => (
             <div key={group}>
-              <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-200/45">
+              <p className="px-3 mb-1.5 text-[10px] font-semibold tracking-[0.14em] text-blue-200/45">
                 {group}
               </p>
               <div className="space-y-0.5">
@@ -180,7 +180,7 @@ export function AppShell({
                       onClick={() => onNavigate(item.id)}
                       className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all cursor-pointer ${
                         active
-                          ? 'bg-[#1266F1] text-white shadow-md shadow-[#1266F1]/30'
+                          ? 'bg-[#2348D6] text-white shadow-md shadow-[#2348D6]/30'
                           : 'text-blue-100/75 hover:bg-white/8 hover:text-white'
                       }`}
                     >
@@ -198,7 +198,7 @@ export function AppShell({
           {canInstall && (
             <button
               onClick={onInstall}
-              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#38A1FF]/20 hover:bg-[#38A1FF]/30 text-[#7BC4FF] text-xs font-semibold transition-colors cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#5B7CFA]/20 hover:bg-[#5B7CFA]/30 text-[#8EA6FF] text-xs font-semibold transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" /> Install App
             </button>
@@ -240,17 +240,15 @@ export function AppShell({
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Mobile & Tablet Top Bar */}
-        <header className="lg:hidden sticky top-0 z-30 pt-safe glass bg-[var(--surface)]/85 border-b border-[var(--border)]">
+        <header className="lg:hidden sticky top-0 z-30 pt-safe bg-[var(--bg)] border-b border-[var(--border)]">
           <div className="flex items-center justify-between px-4 h-14">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0B1F4D] via-[#1266F1] to-[#38A1FF] text-white flex items-center justify-center font-black text-sm shadow-sm shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#14213D] via-[#2348D6] to-[#5B7CFA] text-white flex items-center justify-center font-black text-sm shadow-sm shrink-0">
                 N
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-bold leading-tight truncate">{currentNav.shortLabel === 'Home' ? 'Life OS' : currentNav.label}</p>
-                <p className="text-[10px] text-[var(--text-muted)] flex items-center gap-1">
-                  {isOnline ? 'On-Device Vault' : 'Offline Mode'}
-                </p>
+                {!isOnline && <p className="text-xs text-[var(--text-muted)]">Offline</p>}
               </div>
             </div>
             <div className="flex items-center gap-1">
@@ -290,7 +288,7 @@ export function AppShell({
           )}
           <button
             onClick={() => onQuickAdd()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1266F1] hover:bg-[#0E56CC] text-white text-xs font-semibold shadow-sm shadow-[#1266F1]/25 transition-all active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2348D6] hover:bg-[#1B39AD] text-white text-xs font-semibold shadow-sm shadow-[#2348D6]/25 transition-all active:scale-95 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" /> Quick Add
           </button>
@@ -302,8 +300,8 @@ export function AppShell({
       </div>
 
       {/* Mobile Floating Pill Bottom Navigation with Center Quick-Add */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 px-3 pb-safe pointer-events-none">
-        <div className="pointer-events-auto max-w-md mx-auto mb-2.5 rounded-[26px] glass bg-[var(--surface)]/88 border border-[var(--border-strong)] shadow-[0_12px_36px_-10px_rgba(11,31,77,0.28)] dark:shadow-[0_14px_40px_-8px_rgba(0,0,0,0.75)]">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 pb-safe bg-[var(--surface)] border-t border-[var(--border)]">
+        <div className="max-w-md mx-auto">
           <div className="grid grid-cols-5 h-[62px] items-center px-1">
             {MOBILE_LEFT.map((id) => {
               const item = NAV_ITEMS.find((n) => n.id === id)!;
@@ -317,13 +315,13 @@ export function AppShell({
                     onNavigate(id);
                   }}
                   className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1 transition-all active:scale-95 ${
-                    active ? 'text-[#1266F1] dark:text-[#60B4FF]' : 'text-[var(--text-muted)]'
+                    active ? 'text-[#2348D6] dark:text-[#8EA6FF]' : 'text-[var(--text-muted)]'
                   }`}
                 >
-                  <span className={`px-3 py-1 rounded-full transition-all ${active ? 'bg-[#1266F1]/14 dark:bg-[#38A1FF]/20' : ''}`}>
+                  <span className={`px-3 py-1 rounded-full transition-all ${active ? 'bg-[#2348D6]/14 dark:bg-[#5B7CFA]/20' : ''}`}>
                     <Icon className="w-[18px] h-[18px]" />
                   </span>
-                  <span className="text-[10px] font-bold leading-none">{item.shortLabel}</span>
+                  <span className="text-[11px] font-semibold leading-none">{item.shortLabel}</span>
                 </button>
               );
             })}
@@ -333,7 +331,7 @@ export function AppShell({
               <button
                 onClick={() => onQuickAdd()}
                 aria-label="Quick Add"
-                className="w-12 h-12 -mt-4 rounded-2xl bg-gradient-to-br from-[#1266F1] to-[#38A1FF] text-white flex items-center justify-center shadow-lg shadow-[#1266F1]/40 ring-4 ring-[var(--bg)] active:scale-90 transition-transform"
+                className="w-11 h-11 rounded-xl bg-[#2348D6] text-white flex items-center justify-center active:scale-90 transition-transform"
               >
                 <Plus className="w-6 h-6" />
               </button>
@@ -351,13 +349,13 @@ export function AppShell({
                     onNavigate(id);
                   }}
                   className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1 transition-all active:scale-95 ${
-                    active ? 'text-[#1266F1] dark:text-[#60B4FF]' : 'text-[var(--text-muted)]'
+                    active ? 'text-[#2348D6] dark:text-[#8EA6FF]' : 'text-[var(--text-muted)]'
                   }`}
                 >
-                  <span className={`px-3 py-1 rounded-full transition-all ${active ? 'bg-[#1266F1]/14 dark:bg-[#38A1FF]/20' : ''}`}>
+                  <span className={`px-3 py-1 rounded-full transition-all ${active ? 'bg-[#2348D6]/14 dark:bg-[#5B7CFA]/20' : ''}`}>
                     <Icon className="w-[18px] h-[18px]" />
                   </span>
-                  <span className="text-[10px] font-bold leading-none">{item.shortLabel}</span>
+                  <span className="text-[11px] font-semibold leading-none">{item.shortLabel}</span>
                 </button>
               );
             })}
@@ -366,18 +364,18 @@ export function AppShell({
               onClick={() => setMoreOpen(true)}
               className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl py-1 transition-all active:scale-95 ${
                 !MOBILE_PRIMARY.includes(route) || moreOpen
-                  ? 'text-[#1266F1] dark:text-[#60B4FF]'
+                  ? 'text-[#2348D6] dark:text-[#8EA6FF]'
                   : 'text-[var(--text-muted)]'
               }`}
             >
               <span
                 className={`px-3 py-1 rounded-full transition-all ${
-                  !MOBILE_PRIMARY.includes(route) ? 'bg-[#1266F1]/14 dark:bg-[#38A1FF]/20' : ''
+                  !MOBILE_PRIMARY.includes(route) ? 'bg-[#2348D6]/14 dark:bg-[#5B7CFA]/20' : ''
                 }`}
               >
                 <Menu className="w-[18px] h-[18px]" />
               </span>
-              <span className="text-[10px] font-bold leading-none">More</span>
+              <span className="text-[11px] font-semibold leading-none">More</span>
             </button>
           </div>
         </div>
@@ -413,7 +411,7 @@ export function AppShell({
                     }}
                     className={`flex flex-col items-center gap-2 p-3.5 rounded-2xl border text-center transition-all active:scale-95 ${
                       active
-                        ? 'bg-[#1266F1] text-white border-[#1266F1]'
+                        ? 'bg-[#2348D6] text-white border-[#2348D6]'
                         : 'bg-[var(--surface-muted)]/60 border-[var(--border)] text-[var(--text)]'
                     }`}
                   >
@@ -429,7 +427,7 @@ export function AppShell({
                   onInstall();
                   setMoreOpen(false);
                 }}
-                className="w-full mt-4 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#1266F1] text-white font-semibold text-sm"
+                className="w-full mt-4 flex items-center justify-center gap-2 py-3 rounded-2xl bg-[#2348D6] text-white font-semibold text-sm"
               >
                 <Download className="w-4 h-4" /> Install on Android Home Screen
               </button>
@@ -473,7 +471,7 @@ export function AppShell({
                       className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-[var(--surface-muted)] text-left transition-colors cursor-pointer"
                     >
                       <span className="flex items-center gap-3 min-w-0">
-                        <Icon className="w-4 h-4 text-[#1266F1] dark:text-[#38A1FF] shrink-0" />
+                        <Icon className="w-4 h-4 text-[#2348D6] dark:text-[#5B7CFA] shrink-0" />
                         <span className="font-medium text-[var(--text)] truncate">{m.label}</span>
                       </span>
                       <span className="text-[10px] text-[var(--text-muted)] shrink-0">{m.sub}</span>

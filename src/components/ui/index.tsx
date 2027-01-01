@@ -32,8 +32,8 @@ export function Button({
   size?: 'sm' | 'md' | 'lg' | 'icon';
 }) {
   const variants: Record<string, string> = {
-    primary: 'bg-[#1266F1] hover:bg-[#0E56CC] text-white shadow-sm shadow-[#1266F1]/25 active:scale-[0.98]',
-    secondary: 'bg-[#1266F1]/10 hover:bg-[#1266F1]/16 text-[#1266F1] dark:bg-[#38A1FF]/15 dark:text-[#38A1FF] dark:hover:bg-[#38A1FF]/25',
+    primary: 'bg-[#2348D6] hover:bg-[#1B39AD] text-white shadow-sm shadow-[#2348D6]/25 active:scale-[0.98]',
+    secondary: 'bg-[#2348D6]/10 hover:bg-[#2348D6]/16 text-[#2348D6] dark:bg-[#5B7CFA]/15 dark:text-[#5B7CFA] dark:hover:bg-[#5B7CFA]/25',
     outline: 'border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--surface-muted)] text-[var(--text)]',
     ghost: 'hover:bg-[var(--surface-muted)] text-[var(--text-muted)] hover:text-[var(--text)]',
     danger: 'bg-rose-600 hover:bg-rose-700 text-white active:scale-[0.98]'
@@ -65,7 +65,7 @@ export function Badge({
   className?: string;
 }) {
   const tones: Record<string, string> = {
-    blue: 'bg-[#1266F1]/12 text-[#1266F1] dark:bg-[#38A1FF]/18 dark:text-[#60B4FF]',
+    blue: 'bg-[#2348D6]/12 text-[#2348D6] dark:bg-[#5B7CFA]/18 dark:text-[#8EA6FF]',
     cyan: 'bg-sky-500/12 text-sky-700 dark:text-sky-300',
     green: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300',
     yellow: 'bg-amber-500/15 text-amber-800 dark:text-amber-300',
@@ -74,7 +74,7 @@ export function Badge({
     slate: 'bg-slate-500/12 text-slate-600 dark:text-slate-300'
   };
   return (
-    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide ${tones[tone]} ${className}`}>
+    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium ${tones[tone]} ${className}`}>
       {children}
     </span>
   );
@@ -120,7 +120,7 @@ export function Tabs<T extends string>({
               onClick={() => onChange(tab.id)}
               className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-semibold transition-all duration-200 cursor-pointer ${
                 isActive
-                  ? 'bg-[var(--surface)] text-[#1266F1] dark:text-[#60B4FF] shadow-sm shadow-[#0B1F4D]/8 ring-1 ring-[var(--border)]'
+                  ? 'bg-[var(--surface)] text-[#2348D6] dark:text-[#8EA6FF] shadow-sm shadow-[#14213D]/8 ring-1 ring-[var(--border)]'
                   : 'text-[var(--text-muted)] hover:text-[var(--text)]'
               }`}
             >
@@ -129,7 +129,7 @@ export function Tabs<T extends string>({
                 <span
                   className={`px-1.5 py-0.5 rounded-full text-[10px] leading-none font-bold tabular-nums ${
                     isActive
-                      ? 'bg-[#1266F1]/12 text-[#1266F1] dark:bg-[#38A1FF]/20 dark:text-[#60B4FF]'
+                      ? 'bg-[#2348D6]/12 text-[#2348D6] dark:bg-[#5B7CFA]/20 dark:text-[#8EA6FF]'
                       : 'bg-slate-500/12 text-[var(--text-muted)]'
                   }`}
                 >
@@ -270,7 +270,7 @@ export function EmptyState({
 }) {
   return (
     <div className="life-card flex flex-col items-center justify-center text-center py-12 px-6">
-      <div className="w-12 h-12 rounded-2xl bg-[#1266F1]/10 text-[#1266F1] dark:bg-[#38A1FF]/15 dark:text-[#38A1FF] flex items-center justify-center mb-3">
+      <div className="w-12 h-12 rounded-2xl bg-[#2348D6]/10 text-[#2348D6] dark:bg-[#5B7CFA]/15 dark:text-[#5B7CFA] flex items-center justify-center mb-3">
         <Icon className="w-6 h-6" />
       </div>
       <h3 className="text-base font-bold text-[var(--text)]">{title}</h3>
@@ -284,7 +284,7 @@ export function ProgressRing({
   value,
   size = 76,
   strokeWidth = 7,
-  color = '#1266F1',
+  color = '#2348D6',
   label
 }: {
   value: number;
@@ -344,7 +344,7 @@ export function StatCard({
   accent?: 'blue' | 'green' | 'amber' | 'rose' | 'purple' | 'cyan';
 }) {
   const accents: Record<string, string> = {
-    blue: 'bg-[#1266F1]/12 text-[#1266F1] ring-[#1266F1]/15 dark:bg-[#38A1FF]/18 dark:text-[#60B4FF] dark:ring-[#38A1FF]/20',
+    blue: 'bg-[#2348D6]/12 text-[#2348D6] ring-[#2348D6]/15 dark:bg-[#5B7CFA]/18 dark:text-[#8EA6FF] dark:ring-[#5B7CFA]/20',
     green: 'bg-emerald-500/12 text-emerald-600 ring-emerald-500/15 dark:text-emerald-400',
     amber: 'bg-amber-500/12 text-amber-600 ring-amber-500/15 dark:text-amber-400',
     rose: 'bg-rose-500/12 text-rose-600 ring-rose-500/15 dark:text-rose-400',
@@ -354,7 +354,7 @@ export function StatCard({
   return (
     <Card className="flex items-start justify-between gap-3 relative overflow-hidden">
       <div className="min-w-0 relative">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)] leading-tight">{label}</p>
+        <p className="text-[11px] font-semibold text-[var(--text-muted)] leading-tight">{label}</p>
         <p className="text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums text-[var(--text)] mt-1 truncate">
           {value}
         </p>

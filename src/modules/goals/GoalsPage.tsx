@@ -121,7 +121,7 @@ export function GoalsPage() {
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
                     <span className="text-[var(--text-muted)]">{g.metricLabel || `${done}/${linked.length} linked tasks done`}</span>
-                    <span className="font-bold tabular-nums text-[#1266F1] dark:text-[#38A1FF]">{g.progress}%</span>
+                    <span className="font-bold tabular-nums text-[#2348D6] dark:text-[#5B7CFA]">{g.progress}%</span>
                   </div>
                   <input
                     type="range"
@@ -132,7 +132,7 @@ export function GoalsPage() {
                       const val = Number(e.target.value);
                       db.goals.update(g.id, { progress: val, status: val === 100 ? 'completed' : 'active', updatedAt: new Date().toISOString() });
                     }}
-                    className="w-full accent-[#1266F1] cursor-pointer"
+                    className="w-full accent-[#2348D6] cursor-pointer"
                   />
                 </div>
                 <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border)]">
@@ -175,7 +175,7 @@ export function GoalsPage() {
             </div>
             <div>
               <label className="input-label">Progress ({editing.progress || 0}%)</label>
-              <input type="range" min={0} max={100} className="w-full accent-[#1266F1] mt-2" value={editing.progress || 0} onChange={(e) => setEditing({ ...editing, progress: Number(e.target.value) })} />
+              <input type="range" min={0} max={100} className="w-full accent-[#2348D6] mt-2" value={editing.progress || 0} onChange={(e) => setEditing({ ...editing, progress: Number(e.target.value) })} />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
