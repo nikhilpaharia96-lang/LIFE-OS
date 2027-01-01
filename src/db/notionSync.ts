@@ -1,3 +1,4 @@
+import type { Table } from 'dexie';
 import { db } from './database';
 import {
   NOTION_DEFAULT_HABITS,
@@ -6,6 +7,14 @@ import {
   NOTION_SEM4_EXAMS
 } from '../data/notionGrowthData';
 import { currentWeekKey, todayISO } from '../utils/format';
+
+/** Adds only the rows that are not there yet, so a re-sync never resets progress. */
+async function addMissing<T extends { id: string }>(table: Table<T, string>, rows: T[]): Promise<number> {
+  const found = await table.bulkGet(rows.map((r) => r.id));
+  const missing = rows.filter((_, i) => !found[i]);
+  if (missing.length) await table.bulkAdd(missing);
+  return missing.length;
+}
 
 /**
  * Safely imports / syncs Nikhil's exact Notion GROWTH PLANNER (1) data
@@ -40,8 +49,7 @@ export async function syncNotionGrowthPlanner(): Promise<{ importedCount: number
     { id: 'sub_maj_light', semesterId: 'sem_4', code: 'CHE-MAJ-3224', name: 'Light-Matter Interaction', branch: 'Physical' as const, credits: 4 },
     { id: 'sub_min_bot', semesterId: 'sem_4', code: 'BOT-MIN-3214', name: 'Lab & Field Techniques in Plant Science', branch: 'Practical' as const, credits: 4 }
   ];
-  await db.subjects.bulkPut(realSubjects);
-  count += realSubjects.length;
+  count += await addMissing(db.subjects, realSubjects);
 
   // 3. Real Sem 4 May 2027 Exam Timetable
   const codeToSubId: Record<string, string> = Object.fromEntries(realSubjects.map((s) => [s.code, s.id]));
@@ -56,8 +64,7 @@ export async function syncNotionGrowthPlanner(): Promise<{ importedCount: number
     status: 'upcoming' as const,
     notes: 'Imported from Notion GROWTH PLANNER (1) — Sem 4 Exam Routine 2027'
   }));
-  await db.exams.bulkPut(realExams);
-  count += realExams.length;
+  count += await addMissing(db.exams, realExams);
 
   // 4. Real Goals from Notion Goals Database
   const realGoals = [
@@ -65,7 +72,7 @@ export async function syncNotionGrowthPlanner(): Promise<{ importedCount: number
     { id: 'ng_sem4_85', title: 'Score 85% in Sem 4', category: 'Education' as const, horizon: 'Yearly' as const, targetDate: '2027-06-30', progress: 0, metricLabel: '0 / 85% marks', status: 'active' as const, createdAt: now, updatedAt: now },
     { id: 'ng_earn_1l', title: 'Earn ₹1 lakh in 2027', category: 'Finance' as const, horizon: 'Yearly' as const, targetDate: '2027-12-31', progress: 0, metricLabel: '₹0 / ₹1,00,000', status: 'active' as const, createdAt: now, updatedAt: now },
     { id: 'ng_2_sites', title: 'Publish 2 live websites', category: 'Career & Dev' as const, horizon: 'Quarterly' as const, targetDate: '2027-03-31', progress: 0, metricLabel: '0 / 2 websites', status: 'active' as const, createdAt: now, updatedAt: now },
-    { id: 'ng_1_app', title: 'Build 1 app', category: 'Career & Dev' as const, horizon: 'Yearly' as const, targetDate: '2027-12-31', progress: 50, metricLabel: 'Life OS built!', status: 'active' as const, createdAt: now, updatedAt: now },
+    { id: 'ng_1_app', title: 'Build 1 app', category: 'Career & Dev' as const, horizon: 'Yearly' as const, targetDate: '2027-12-31', progress: 0, metricLabel: '0 / 1 app', status: 'active' as const, createdAt: now, updatedAt: now },
     { id: 'ng_10_yt', title: 'Publish 10 YouTube videos', category: 'YouTube' as const, horizon: 'Quarterly' as const, targetDate: '2027-03-31', progress: 0, metricLabel: '0 / 10 videos', status: 'active' as const, createdAt: now, updatedAt: now },
     { id: 'ng_36_wk', title: 'Complete 36 workouts', category: 'Fitness' as const, horizon: 'Quarterly' as const, targetDate: '2027-03-31', progress: 0, metricLabel: '0 / 36 sessions', status: 'active' as const, createdAt: now, updatedAt: now },
     { id: 'ng_20_fight', title: 'Attend 20 coached fight classes', category: 'Fitness' as const, horizon: 'Quarterly' as const, targetDate: '2027-03-31', progress: 0, metricLabel: '0 / 20 classes', status: 'active' as const, createdAt: now, updatedAt: now },
@@ -77,8 +84,7 @@ export async function syncNotionGrowthPlanner(): Promise<{ importedCount: number
     { id: 'ng_10_countries', title: 'Explore 10 countries', category: 'Travel & Life' as const, horizon: 'Lifetime' as const, targetDate: '2040-12-31', progress: 0, metricLabel: '0 / 10 countries', status: 'active' as const, createdAt: now, updatedAt: now },
     { id: 'ng_millionaire', title: 'Become a millionaire (net worth)', category: 'Finance' as const, horizon: 'Lifetime' as const, targetDate: '2035-12-31', progress: 0, metricLabel: '₹0 / ₹10,00,000+', status: 'active' as const, createdAt: now, updatedAt: now }
   ];
-  await db.goals.bulkPut(realGoals);
-  count += realGoals.length;
+  count += await addMissing(db.goals, realGoals);
 
   // 5. Real Tasks from Notion "Aaj ke Tasks"
   const realTasks = [
@@ -89,8 +95,7 @@ export async function syncNotionGrowthPlanner(): Promise<{ importedCount: number
     { id: 'nt_5', title: 'Write the script for your first video', category: 'YouTube' as const, priority: 'low' as const, status: 'todo' as const, dueDate: '2027-01-03', goalId: 'ng_10_yt', createdAt: now, updatedAt: now },
     { id: 'nt_6', title: 'Visit a boxing or martial arts class with a coach', category: 'Fitness' as const, priority: 'low' as const, status: 'todo' as const, dueDate: '2027-01-09', goalId: 'ng_20_fight', createdAt: now, updatedAt: now }
   ];
-  await db.tasks.bulkPut(realTasks);
-  count += realTasks.length;
+  count += await addMissing(db.tasks, realTasks);
 
   // 6. Weekly Habit Tracker rows
   const habits = NOTION_DEFAULT_HABITS.map((h, i) => ({
@@ -114,7 +119,6 @@ export async function syncNotionGrowthPlanner(): Promise<{ importedCount: number
   if (!existingPlan) {
     await db.actionPlans.put({
       date: today,
-      mood: 4,
       successList: NOTION_DEFAULT_SUCCESS_LIST.map((text) => ({ text, done: false })),
       notToDoList: NOTION_DEFAULT_NOT_TODO.map((text) => ({ text, done: false })),
       gratitude: ['', '', ''],

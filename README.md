@@ -17,6 +17,14 @@ A private, offline-first, mobile-first Progressive Web App (PWA) built exclusive
 
 ---
 
+## Honest Data
+
+A new install holds only real information: your profile, goals, tasks, habits, subjects, exam dates and the exercise list. Marks, money, clients, weight and other records start empty and fill up as you log them.
+
+If you ran an older build that showed sample clients and income, open **Settings → Reset to Starting Data** (export a backup first).
+
+---
+
 ## Modules Included
 
 1. **Command Centre (Home Dashboard)** — Greeting, date, Today's Big 3, Most Important Task (MIT), daily progress ring, financial snapshot (INR), Chemistry readiness, weekly productivity chart, upcoming events, active goals, quick actions.

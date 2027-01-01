@@ -272,7 +272,7 @@ export function SettingsPage({ theme, onSetTheme, canInstall, isInstalled, onIns
         <h2 className="text-base font-bold text-rose-600 dark:text-rose-400">Danger Zone</h2>
         <div className="flex flex-wrap gap-2.5">
           <Button variant="outline" size="sm" onClick={() => setResetOpen(true)}>
-            <RefreshCw className="w-4 h-4" /> Restore Starter Demo Data
+            <RefreshCw className="w-4 h-4" /> Reset to Starting Data
           </Button>
           <Button variant="danger" size="sm" onClick={() => setWipeOpen(true)}>
             <Trash2 className="w-4 h-4" /> Delete All Data
@@ -282,15 +282,15 @@ export function SettingsPage({ theme, onSetTheme, canInstall, isInstalled, onIns
 
       <ConfirmDialog
         open={resetOpen}
-        title="Restore Starter Demo Data"
-        message="This replaces your current data with the initial sample dataset for Nikhil Paharia — Life OS. Export a JSON backup first if you want to keep your entries."
-        confirmLabel="Restore Demo"
+        title="Reset to Starting Data"
+        message="This deletes your current entries and loads only your starting goals, tasks, habits and exam dates. Export a JSON backup first if you want to keep your entries."
+        confirmLabel="Reset"
         onCancel={() => setResetOpen(false)}
         onConfirm={async () => {
           await seedInitialData(true);
           setSummary(await getStorageSummary());
           setResetOpen(false);
-          showToast('Starter data restored', 'info');
+          showToast('Starting data restored', 'info');
         }}
       />
 
