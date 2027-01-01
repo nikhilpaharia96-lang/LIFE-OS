@@ -90,7 +90,6 @@ export function GrowthPlannerPage() {
     () =>
       savedPlan ?? {
         date: planDate,
-        mood: 4,
         successList: NOTION_DEFAULT_SUCCESS_LIST.map((text) => ({ text, done: false })),
         notToDoList: NOTION_DEFAULT_NOT_TODO.map((text) => ({ text, done: false })),
         gratitude: ['', '', ''],
@@ -136,7 +135,7 @@ export function GrowthPlannerPage() {
     setSyncing(true);
     try {
       const res = await syncNotionGrowthPlanner();
-      showToast(`Synced ${res.importedCount} items from Notion GROWTH PLANNER (1)!`);
+      showToast(`Added ${res.importedCount} missing items from your Notion planner`);
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Sync failed', 'error');
     } finally {
@@ -152,12 +151,12 @@ export function GrowthPlannerPage() {
   return (
     <div className="space-y-4">
       <SectionHeader
-        title="Growth Planner (Notion Synced)"
+        title="Growth Planner"
         subtitle="Today Action Plan • Weekly Habits • 5:30 AM–10 PM Time Block • 5-Year Millionaire Plan"
         action={
           <Button size="sm" variant="secondary" onClick={handleNotionSync} disabled={syncing}>
             <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
-            {syncing ? 'Syncing...' : 'Sync Notion Data'}
+            {syncing ? 'Restoring...' : 'Restore missing items'}
           </Button>
         }
       />

@@ -354,7 +354,7 @@ export function StatCard({
   return (
     <Card className="flex items-start justify-between gap-3 relative overflow-hidden">
       <div className="min-w-0 relative">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)] truncate">{label}</p>
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-[var(--text-muted)] leading-tight">{label}</p>
         <p className="text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums text-[var(--text)] mt-1 truncate">
           {value}
         </p>

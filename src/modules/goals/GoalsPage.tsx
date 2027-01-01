@@ -31,7 +31,10 @@ export function GoalsPage() {
   const [deleting, setDeleting] = useState<Goal | null>(null);
 
   const filtered = useMemo(
-    () => goals.filter((g) => (tab === 'all' ? true : g.status === tab)),
+    () =>
+      goals
+        .filter((g) => (tab === 'all' ? true : g.status === tab))
+        .sort((a, b) => (a.targetDate || '9999').localeCompare(b.targetDate || '9999')),
     [goals, tab]
   );
 

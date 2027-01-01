@@ -191,6 +191,8 @@ h1, h2, h3 {
 }
 
 /* Polished form controls */
+/* In a layer so that utilities such as pl-10 can still override the padding */
+@layer components {
 .input-field {
   width: 100%;
   border-radius: 0.875rem;
@@ -216,6 +218,7 @@ h1, h2, h3 {
 .dark .input-field:focus {
   border-color: #38A1FF;
   box-shadow: 0 0 0 3.5px rgba(56, 161, 255, 0.18);
+}
 }
 
 .input-label {

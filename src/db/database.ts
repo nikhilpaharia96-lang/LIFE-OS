@@ -186,7 +186,7 @@ export const DEFAULT_PROFILE: UserProfile = {
   tagline: 'Design Your Life. Build Your Future. Own Your Freedom.',
   location: 'Assam, India',
   education: 'B.Sc Chemistry Major, 4th Semester',
-  career: 'Full-Stack Web Developer',
+  career: 'Web Development (learning)',
   currency: 'INR',
   longTermDream: 'Become a millionaire',
   priorities: [
