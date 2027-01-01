@@ -47,10 +47,18 @@ html, body {
   background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
-  overflow-x: hidden;
-  overscroll-behavior-y: contain;
   -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
+}
+
+/* `clip`, not `hidden`: `hidden` turns <body> into its own scroll box, and
+   together with overscroll containment that stops touch scrolling of the page. */
+html, body {
+  overflow-x: clip;
+}
+
+html {
+  overscroll-behavior-y: contain;
 }
 
 .dark body,
